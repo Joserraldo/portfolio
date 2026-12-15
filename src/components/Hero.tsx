@@ -1,30 +1,31 @@
 import { motion } from 'framer-motion'
-import { ArrowRight, Download, GraduationCap, MapPin, Send, Trophy } from 'lucide-react'
+import { ArrowRight, Download, GraduationCap, MapPin, Award } from 'lucide-react'
 import { PROFILE, copy } from '../data/content'
 import { useLang } from '../i18n/lang'
 import { fadeUp, stagger } from './motion'
+import Showcase from './Showcase'
 import photo from '../assets/photo.webp'
 
 export default function Hero() {
   const { t, lang } = useLang()
 
   return (
-    <section id="top" className="relative mx-auto max-w-6xl px-4 pb-20 pt-28 sm:px-6 md:pt-36">
+    <section id="top" className="relative mx-auto max-w-6xl px-4 pb-20 pt-24 sm:px-6 md:pt-32">
       <motion.div
         variants={stagger(0.1)}
         initial="hidden"
         animate="show"
-        className="grid items-center gap-12 md:grid-cols-[1.25fr_0.75fr]"
+        className="grid items-center gap-12 md:grid-cols-[1fr_1fr]"
       >
         <div>
           <motion.p
             variants={fadeUp}
             className="mb-5 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-gold"
           >
-            <MapPin size={13} aria-hidden /> {PROFILE.location}
+            <img src={photo} alt={t(copy.hero.altPhoto)} className="size-14 rounded-full object-cover object-top ring-1 ring-gold" /> <MapPin size={13} aria-hidden /> {PROFILE.location}
           </motion.p>
 
-          <motion.h1 variants={fadeUp} className="text-6xl font-extrabold text-snow sm:text-7xl lg:text-8xl">
+          <motion.h1 variants={fadeUp} className="text-[clamp(2.6rem,12vw,3.75rem)] font-extrabold text-snow sm:text-7xl md:text-[6vw] lg:text-[5.2rem]">
             José Alejandro
             <br />
             <span className="text-gold">Téllez Prada</span>
@@ -59,35 +60,12 @@ export default function Hero() {
               <GraduationCap size={16} className="shrink-0 text-mint" aria-hidden /> {t(copy.hero.study)}
             </li>
             <li className="flex items-center gap-2.5">
-              <Send size={16} className="shrink-0 text-mint" aria-hidden /> {t(copy.hero.open)}
+              <Award size={16} className="shrink-0 text-mint" aria-hidden /> <a className="hover:text-gold underline underline-offset-4" href="#credentials">{t(copy.hero.open)}</a>
             </li>
           </motion.ul>
         </div>
 
-        {/* retrato como lámina del plano: marco con cotas y rótulo */}
-        <motion.figure variants={fadeUp} className="relative mx-auto w-full max-w-xs md:max-w-sm">
-          <span aria-hidden className="absolute -left-4 top-0 bottom-0 w-px bg-snow/50" />
-          <span aria-hidden className="absolute -left-[21px] top-0 h-px w-3 bg-snow/50" />
-          <span aria-hidden className="absolute -left-[21px] bottom-0 h-px w-3 bg-snow/50" />
-          <span aria-hidden className="absolute -top-4 left-0 right-0 h-px bg-snow/50" />
-          <span aria-hidden className="absolute -top-[21px] left-0 h-3 w-px bg-snow/50" />
-          <span aria-hidden className="absolute -top-[21px] right-0 h-3 w-px bg-snow/50" />
-          <img
-            src={photo}
-            alt={t(copy.hero.altPhoto)}
-            width={800}
-            height={1067}
-            className="block aspect-[4/5] w-full border border-snow/60 object-cover object-top"
-          />
-          <motion.figcaption
-            initial={{ rotate: -2, scale: 0.9 }}
-            animate={{ rotate: -2, scale: 1 }}
-            transition={{ delay: 0.7, duration: 0.35 }}
-            className="absolute -bottom-5 left-3 right-3 flex items-center gap-2 bg-gold px-3 py-2 text-sm font-semibold text-panel shadow-lg"
-          >
-            <Trophy size={16} className="shrink-0" aria-hidden /> {t(copy.hero.callout)}
-          </motion.figcaption>
-        </motion.figure>
+        <Showcase />
       </motion.div>
     </section>
   )

@@ -1,3 +1,4 @@
+import Credentials from './components/Credentials'
 import { MotionConfig } from 'framer-motion'
 import Automation from './components/Automation'
 import BeyondCode from './components/BeyondCode'
@@ -20,12 +21,13 @@ export default function App() {
         <Nav />
         <main>
           <Hero />
-          <Orchestration />
           <Conecta />
           <Automation />
           <Bucaratransit />
           <Flagship />
           <Projects />
+          <Credentials />
+          <Orchestration />
           <Skills />
           <Timeline />
           <BeyondCode />

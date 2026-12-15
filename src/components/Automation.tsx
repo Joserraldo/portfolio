@@ -5,7 +5,6 @@ import {
   ChevronRight,
   Code2,
   CreditCard,
-  ExternalLink,
   Gauge,
   Maximize2,
   Newspaper,
@@ -109,14 +108,6 @@ export default function Automation() {
             {t(copy.automation.lead)}
           </motion.p>
           <motion.div variants={fadeUp} className="mt-6 flex flex-wrap items-center gap-4">
-            <a
-              href={automation.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg bg-gold px-5 py-2.5 text-sm font-semibold text-panel transition hover:bg-gold-soft"
-            >
-              {t(copy.automation.cta)} <ExternalLink size={15} aria-hidden />
-            </a>
             <a
               href={automation.video}
               target="_blank"

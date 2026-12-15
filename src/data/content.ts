@@ -92,15 +92,15 @@ export const copy = {
       en: 'Full-stack developer · AI agent orchestration',
     },
     blurb: {
-      es: 'Planeo la arquitectura, reparto el trabajo entre agentes de IA y reviso lo que entregan. Así construyo productos completos: un SaaS propio, una plataforma de movilidad para Bucaramanga y un CRM con agentes que ganó el UNAB Venture Challenge.',
-      en: 'I plan the architecture, split the work across AI agents and review what they ship. That is how I build complete products: my own SaaS, a mobility platform for Bucaramanga and an agent-powered CRM that won the UNAB Venture Challenge.',
+      es: 'Fundé Calaut.pro para que los clientes reserven directamente en la web de cada negocio. Con TRAKATRA ganamos el UNAB Venture Challenge 2026 con CDE Conecta, un CRM para acompañar a emprendedores.',
+      en: 'I founded Calaut.pro so customers can book directly on a business’s website. My team, TRAKATRA, won the 2026 UNAB Venture Challenge with CDE Conecta, a CRM for supporting entrepreneurs.',
     },
     ctaProjects: { es: 'Ver proyectos', en: 'See projects' },
     callout: { es: 'Ganador · UNAB Venture Challenge 2026', en: 'Winner · UNAB Venture Challenge 2026' },
     study: { es: 'Ingeniería de Sistemas, UNAB · promedio 4.61/5.0', en: 'Systems Engineering, UNAB · GPA 4.61/5.0' },
     open: {
-      es: 'Disponible para trabajo remoto, prácticas y freelance, en Colombia o EE. UU.',
-      en: 'Open to remote roles, internships and freelance work, in Colombia or the U.S.',
+      es: 'Ver credenciales de AWS Academy, Cisco y Disney',
+      en: 'View AWS Academy, Cisco and Disney credentials',
     },
     altPhoto: { es: 'Retrato de José Alejandro Téllez Prada', en: 'Portrait of José Alejandro Téllez Prada' },
   },
@@ -281,8 +281,8 @@ export const copy = {
   contact: {
     title: { es: 'Contacto', en: 'Contact' },
     lead: {
-      es: '¿Tienes un proyecto, una vacante o unas prácticas? Escríbeme.',
-      en: 'Got a project, a role or an internship? Write to me.',
+      es: '¿Quieres hablar de un proyecto o compartir una idea? Escríbeme.',
+      en: 'Have a project or an idea to share? Get in touch.',
     },
     mailCta: { es: 'Enviar email', en: 'Send email' },
     discordNote: { es: 'DM abierta', en: 'DMs open' },
@@ -413,6 +413,15 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    name: 'Koralion', cat: 'custom', url: 'https://koralion.org', isPrivate: true,
+    tech: 'TypeScript', icon: 'sparkles', accent: 'mint',
+    kind: { es: 'Sitio web', en: 'Website' },
+    blurb: {
+      es: 'Sitio de Koralion para presentar sus servicios de IA, desarrollo de software a medida y marketing.',
+      en: 'Koralion’s website for its AI, custom software development and marketing services.',
+    },
+  },
+  {
     name: 'Hidrolavados Solution',
     cat: 'custom',
     url: 'https://hidrolavados.com',
@@ -503,7 +512,6 @@ export const projects: Project[] = [
   {
     name: 'Urban Mobility Hub',
     cat: 'product',
-    url: 'https://urbanmobility.duckdns.org',
     code: 'https://github.com/Joserraldo/urban-mobility-hub',
     shot: urbanShot,
     tech: 'TypeScript · PWA · YOLOv8n-ONNX · SSE · Brevo',
@@ -517,6 +525,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Solar Shield',
+    url: 'https://nasa-space-apps-2026.santiago031541.workers.dev',
     cat: 'product',
     code: 'https://github.com/Joserraldo/nasa-space-apps-2026',
     shot: nasaShot,

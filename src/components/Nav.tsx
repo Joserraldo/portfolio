@@ -5,12 +5,12 @@ import { copy } from '../data/content'
 import { useLang } from '../i18n/lang'
 
 const LINKS = [
-  { href: '#ai', key: 'ai' },
   { href: '#agents', key: 'agents' },
   { href: '#automation', key: 'automation' },
   { href: '#transit', key: 'transit' },
   { href: '#flagship', key: 'calaut' },
   { href: '#projects', key: 'projects' },
+  { href: '#ai', key: 'ai' },
   { href: '#timeline', key: 'timeline' },
   { href: '#contact', key: 'contact' },
 ] as const

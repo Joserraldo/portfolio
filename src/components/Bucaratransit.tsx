@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Building2, Bus, Code2, ExternalLink, MapPinned, QrCode, Wallet } from 'lucide-react'
+import { Building2, Bus, Code2, MapPinned, QrCode, Wallet } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { copy, transit } from '../data/content'
 import { useLang } from '../i18n/lang'
@@ -32,14 +32,6 @@ export default function Bucaratransit() {
             <p className="text-lg leading-relaxed text-fog">{t(copy.transit.lead)}</p>
             <p className="mt-4 leading-relaxed text-fog">{t(copy.transit.role)}</p>
             <div className="mt-6 flex flex-wrap items-center gap-4">
-              <a
-                href={transit.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg bg-gold px-5 py-2.5 text-sm font-semibold text-panel transition hover:bg-gold-soft"
-              >
-                {t(copy.transit.cta)} <ExternalLink size={15} aria-hidden />
-              </a>
               <a
                 href={transit.code}
                 target="_blank"
