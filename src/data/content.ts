@@ -135,7 +135,7 @@ export const copy = {
     },
     ctaProjects: { es: 'Ver proyectos', en: 'See projects' },
     callout: { es: 'Ganador · UNAB Venture Challenge 2026', en: 'Winner · UNAB Venture Challenge 2026' },
-    study: { es: 'Ingeniería de Sistemas, UNAB · promedio 4.61/5.0', en: 'Systems Engineering, UNAB · GPA 4.61/5.0' },
+    study: { es: 'Ingeniería de Sistemas, UNAB · promedio 4.59/5.0', en: 'Systems Engineering, UNAB · GPA 4.59/5.0' },
     open: {
       es: 'Ver credenciales de AWS Academy, Cisco y Disney',
       en: 'View AWS Academy, Cisco and Disney credentials',
@@ -1065,8 +1065,8 @@ export const milestones: Milestone[] = [
     title: { es: 'Ingeniería de Sistemas', en: 'Systems Engineering' },
     org: { es: 'Universidad Autónoma de Bucaramanga', en: 'Universidad Autónoma de Bucaramanga' },
     body: {
-      es: 'Promedio 4.61/5.0. Grado esperado en 2028. Mentor y conferencista estudiantil en 2024 y 2025.',
-      en: 'GPA 4.61/5.0. Expected graduation 2028. Student mentor and speaker in 2024 and 2025.',
+      es: 'Promedio 4.59/5.0. Grado esperado en 2028. Mentor y conferencista estudiantil en 2024 y 2025.',
+      en: 'GPA 4.59/5.0. Expected graduation 2028. Student mentor and speaker in 2024 and 2025.',
     },
     when: { es: '2024 — hoy', en: '2024 — now' },
   },

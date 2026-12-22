@@ -38,6 +38,7 @@ import type { LucideIcon } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { categories, copy, projects } from '../data/content'
 import type { Project, ProjectCategory } from '../data/content'
+import { extra } from '../data/slides'
 import { useLang } from '../i18n/lang'
 import { ACCENT } from './accents'
 import { fadeUp, stagger, viewport } from './motion'
@@ -77,13 +78,18 @@ function Card({ p }: { p: Project }) {
   const detail = p.name==='INMAS de Colombia'?'#inmas':p.name==='Hidrolavados Solution'?'#hidrolavados':p.name==='Solar Shield'?'#solar':undefined
   const target = detail || p.url || p.code
   const [frame,showFrame]=useState(0)
-  const visible=p.gallery?.[frame]
-  const total=p.gallery?.length ?? 0
+  const more = Object.entries(extra).find(([k]) => p.name.startsWith(k))?.[1]
+  const slides = [...(p.gallery ?? (p.shot ? [{ src: p.shot, label: { es: p.name, en: p.name } }] : [])), ...(more?.slides ?? [])]
+  const total = slides.length
+  const visible = slides[frame]
+  const rail = useRef<HTMLDivElement>(null)
   const move=(d:number)=>showFrame(i=>(i+d+total)%total)
+  const slide=(d:number)=>{ const el=rail.current; if(!el)return; const i=(Math.round(el.scrollLeft/el.clientWidth)+d+total)%total; el.scrollTo({left:i*el.clientWidth,behavior:'smooth'}) }
+  const [shown, setShown] = useState(0)
   const step=(key:string)=>{ if(total>1&&key==='ArrowRight')move(1); if(total>1&&key==='ArrowLeft')move(-1) }
   const enlarge = t({es: 'Ampliar', en: 'Enlarge'})
-  const preview = p.shot && <img src={p.shot} alt="" loading="lazy"
-    className={'block h-full w-full ' + (p.fit ? 'object-contain bg-[#16191f]' : 'object-cover object-top')} />
+  const open = (i: number) => { showFrame(i); dialog.current?.showModal() }
+  const fit = p.fit || more?.contain ? 'object-contain bg-[#16191f]' : 'object-cover object-top'
   const Icon = ICONS[p.icon]
   const a = ACCENT[p.accent]
   const [playing, setPlaying] = useState(false)
@@ -116,25 +122,37 @@ function Card({ p }: { p: Project }) {
         )
       ) : p.shot ? (
         <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-edge">
-          {target ? (
-            <a className="block h-full" href={target} aria-label={p.name} target={detail?"_self":"_blank"} rel="noopener noreferrer">{preview}</a>
-          ) : (
-            <button className="block h-full w-full cursor-zoom-in" aria-label={enlarge+' '+p.name} onClick={()=>dialog.current?.showModal()}>{preview}</button>
-          )}
-          {p.illustration && <span className="pointer-events-none absolute bottom-2 left-2 rounded bg-black/80 px-2 py-1 text-xs text-white">{t({es:'Ilustración IA',en:'AI illustration'})}</span>}
-          <button className="absolute right-2 bottom-2 cursor-zoom-in rounded bg-black/75 p-2 text-white hover:text-gold" aria-label={enlarge+' · '+p.name} onClick={()=>dialog.current?.showModal()}><Expand size={18}/></button>
+          <div ref={rail} onScroll={e => setShown(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}
+            className="flex h-full snap-x snap-mandatory overflow-x-auto [scrollbar-width:none]">
+            {slides.map((x, i) => {
+              const img = <img src={x.src} alt={t(x.label)} loading="lazy" className={'block h-full w-full ' + (i === 0 && !more?.contain ? (p.fit ? 'object-contain bg-[#16191f]' : 'object-cover object-top') : fit)} />
+              return target
+                ? <a key={x.src} className="block h-full w-full shrink-0 snap-center" href={target} aria-label={p.name} tabIndex={i === shown ? 0 : -1} target={detail?"_self":"_blank"} rel="noopener noreferrer">{img}</a>
+                : <button type="button" key={x.src} className="block h-full w-full shrink-0 cursor-zoom-in snap-center" aria-label={enlarge+' '+p.name} tabIndex={i === shown ? 0 : -1} onClick={() => open(i)}>{img}</button>
+            })}
+          </div>
+          {total > 1 && <>
+            {([[-1, 'left-2', '‹', { es: 'Captura anterior', en: 'Previous screenshot' }], [1, 'right-2', '›', { es: 'Captura siguiente', en: 'Next screenshot' }]] as const).map(([d, side, mark, label]) =>
+              <button key={d} type="button" onClick={() => slide(d)} aria-label={t(label) + ' · ' + p.name}
+                className={'absolute top-1/2 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/65 text-2xl leading-none text-white hover:text-gold ' + side}>{mark}</button>)}
+            <div aria-hidden className="pointer-events-none absolute bottom-2 left-1/2 flex -translate-x-1/2 gap-1.5 rounded-full bg-black/65 px-2 py-1.5">
+              {slides.map((x, i) => <span key={x.src} className={'h-1.5 w-1.5 rounded-full ' + (i === shown ? 'bg-gold' : 'bg-white/50')} />)}
+            </div>
+          </>}
+          {p.illustration && <span className="pointer-events-none absolute top-2 left-2 rounded bg-black/80 px-2 py-1 text-xs text-white">{t({es:'Ilustración IA',en:'AI illustration'})}</span>}
+          <button className="absolute right-2 bottom-2 cursor-zoom-in rounded bg-black/75 p-2 text-white hover:text-gold" aria-label={enlarge+' · '+p.name} onClick={()=>open(shown)}><Expand size={18}/></button>
           <dialog ref={dialog} onKeyDown={e=>step(e.key)} aria-label={p.name} className="m-auto max-h-[94dvh] max-w-[94vw] rounded-lg bg-panel text-snow backdrop:bg-black/85" onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close()}}>
             <div className="flex items-center justify-between gap-6 px-4 py-2">
               <strong>{p.name}</strong>
               <button className="cursor-pointer p-2" aria-label={t({es:'Cerrar',en:'Close'})} onClick={()=>dialog.current?.close()}><X size={22}/></button>
             </div>
-            <img loading="lazy" src={visible?.src || p.shot} className="mx-auto max-h-[68dvh] max-w-full object-contain" alt={visible?t(visible.label):p.name}/>
+            <img loading="lazy" src={visible?.src} className="mx-auto max-h-[68dvh] max-w-full object-contain" alt={visible?t(visible.label):p.name}/>
             {total>1 && <div className="flex items-center justify-center gap-5 pt-3">
               <button className="cursor-pointer rounded border border-edge px-4 py-1 hover:text-gold" aria-label={t({es:'Anterior',en:'Previous'})} onClick={()=>move(-1)}>←</button>
               <span className="font-mono text-sm" aria-live="polite">{frame+1} / {total}</span>
               <button className="cursor-pointer rounded border border-edge px-4 py-1 hover:text-gold" aria-label={t({es:'Siguiente',en:'Next'})} onClick={()=>move(1)}>→</button>
             </div>}
-            {total>1 && p.gallery && <div className="flex flex-wrap justify-center gap-2 p-3">{p.gallery.map(({src,label},i)=><button key={src} className="cursor-pointer rounded border border-edge px-3 py-2 text-sm aria-pressed:bg-gold aria-pressed:text-panel" aria-pressed={i===frame} onClick={()=>showFrame(i)}>{t(label)}</button>)}</div>}
+            {total>1 && <div className="flex flex-wrap justify-center gap-2 p-3">{slides.map(({src,label},i)=><button key={src} className="cursor-pointer rounded border border-edge px-3 py-2 text-sm aria-pressed:bg-gold aria-pressed:text-panel" aria-pressed={i===frame} onClick={()=>showFrame(i)}>{t(label)}</button>)}</div>}
           </dialog>
         </div>
       ) : (
@@ -150,7 +168,7 @@ function Card({ p }: { p: Project }) {
         <p className="mt-1.5 flex-1 text-sm leading-relaxed text-fog">{t(p.blurb)}</p>
         <p className="mt-3 font-mono text-[11px] text-ink-faint">{p.tech}</p>
         <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-edge pt-3 text-sm">
-          {total>1 && p.gallery && <button className="cursor-pointer font-semibold text-gold hover:underline" onClick={()=>dialog.current?.showModal()}>{p.gallery.length} {t({es:'capturas',en:'screenshots'})}</button>}
+          {total>1 && <button className="cursor-pointer font-semibold text-gold hover:underline" onClick={()=>open(shown)}>{total} {t({es:'capturas',en:'screenshots'})}</button>}
           {detail && <a className="font-semibold text-gold hover:underline" href={detail}>{t({es:"Ver caso",en:"Case study"})} →</a>}
           {p.url && (
             <a href={p.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 font-semibold text-gold hover:text-gold-soft">

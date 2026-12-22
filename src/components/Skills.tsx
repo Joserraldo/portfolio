@@ -47,7 +47,7 @@ export default function Skills() {
           initial="hidden"
           whileInView="show"
           viewport={viewport}
-          className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+          className="rail mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
         >
           {skillGroups.map((g) => {
             const Icon = ICONS[g.icon]

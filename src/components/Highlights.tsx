@@ -3,7 +3,7 @@ import { useLang } from '../i18n/lang'
 const facts = [
   ['#agents', '1.º', 'UNAB Venture Challenge 2026', 'UNAB Venture Challenge 2026'],
   ['#flagship', 'SaaS', 'Fundador de Calaut.pro', 'Founder of Calaut.pro'],
-  ['#timeline', '4.61', 'Promedio en Ingeniería de Sistemas', 'GPA in Systems Engineering'],
+  ['#timeline', '4.59', 'Promedio en Ingeniería de Sistemas', 'GPA in Systems Engineering'],
   ['https://koralion.org', 'Meta', 'Tech Provider con Koralion', 'Tech Provider with Koralion'],
 ]
 

@@ -72,7 +72,7 @@ export default function BeyondCode() {
           initial="hidden"
           whileInView="show"
           viewport={viewport}
-          className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-[0.75fr_1fr]"
+          className="rail mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-[0.75fr_1fr]"
         >
           {IDENTITIES.map(({ icon: Icon, accent, titleKey, bodyKey, photos }) => {
             const s = STYLE[accent]
@@ -84,7 +84,7 @@ export default function BeyondCode() {
               >
                 <div aria-hidden className={`pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full blur-2xl ${s.glow}`} />
                 {photos && (
-                  <div className={`grid grid-rows-[minmax(0,1fr)] overflow-hidden border-b border-edge ${photos.length > 1 ? 'h-64 grid-cols-[1.5fr_1fr] gap-px bg-edge' : 'h-[36rem]'}`}>
+                  <div className={`grid grid-rows-[minmax(0,1fr)] overflow-hidden border-b border-edge ${photos.length > 1 ? 'h-48 grid-cols-[1.5fr_1fr] gap-px bg-edge sm:h-64' : 'h-56 sm:h-[36rem]'}`}>
                     {photos.map(({ src, altKey, position }) => (
                       <img
                         key={altKey}

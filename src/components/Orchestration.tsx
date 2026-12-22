@@ -48,7 +48,7 @@ export default function Orchestration() {
           initial="hidden"
           whileInView="show"
           viewport={viewport}
-          className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+          className="rail mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
         >
           {orchestration.steps.map((s, i) => {
             const Icon = ICONS[s.icon]
@@ -71,7 +71,7 @@ export default function Orchestration() {
           initial="hidden"
           whileInView="show"
           viewport={viewport}
-          className="mt-5 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3"
+          className="rail mt-5 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3"
         >
           {orchestration.tools.map((x) => {
             const Icon = ICONS[x.icon]

@@ -144,7 +144,7 @@ export default function Hero() {
           src={photo}
           alt={t(copy.hero.altPhoto)}
           fetchPriority="high"
-          className="pointer-events-none absolute right-0 top-0 h-[62vh] w-full object-cover object-[50%_20%] [mask-image:linear-gradient(to_bottom,black_55%,transparent)] md:h-full md:w-[52%] md:[mask-image:linear-gradient(to_right,transparent,black_35%),linear-gradient(to_bottom,black_70%,transparent)] md:[mask-composite:intersect]"
+          className="pointer-events-none absolute right-0 top-0 h-[62vh] w-full object-cover object-[50%_20%] [mask-image:linear-gradient(to_bottom,black_55%,transparent)] md:right-[max(0px,calc((100%-80rem)/2))] md:h-full md:w-[min(46%,33rem)] md:[mask-image:linear-gradient(to_right,transparent,black_35%,black_85%,transparent),linear-gradient(to_bottom,black_70%,transparent)] md:[mask-composite:intersect]"
         />
         <div className="relative mx-auto max-w-6xl px-4 pb-20 pt-[50vh] sm:px-6 md:pt-40 md:pb-32">
           <motion.div variants={stagger(0.1)} initial="hidden" animate="show" className="md:w-[55%]">

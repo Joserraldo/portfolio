@@ -93,3 +93,9 @@
     animation: none;
   }
 }
+
+/* En celular las rejillas largas se deslizan de lado en vez de apilarse. */
+@media (max-width: 639px) {
+  .rail { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; gap: .75rem; margin-inline: -1rem; padding: 0 1rem .75rem; }
+  .rail > * { flex: 0 0 84%; scroll-snap-align: center; }
+}
