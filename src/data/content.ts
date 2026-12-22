@@ -31,6 +31,11 @@ import cardnotebooks from '../assets/card-notebooks.webp'
 import cardclipboard from '../assets/card-clipboard.webp'
 import cardyt from '../assets/card-yt.webp'
 import cardbudget from '../assets/card-budget.webp'
+import gRioDia from '../assets/g-rio-dia.webp'
+import gRioSemana from '../assets/g-rio-semana.webp'
+import gRioNueva from '../assets/g-rio-nueva.webp'
+import gRioPanel from '../assets/g-rio-panel.webp'
+import gRioMovil from '../assets/g-rio-movil.webp'
 import cardodonto from '../assets/card-odonto.webp'
 import cardandkloz from '../assets/card-andkloz.webp'
 import cardinmaslive from '../assets/inmas-editor.png'
@@ -510,6 +515,21 @@ export const projects: Project[] = [
     blurb: {
       es: 'Tienda de servicios digitales con red de distribuidores: pagos con Bold, billetera, combos, referidos y un sistema de gamificación (tokens, rachas, medallas y canjes), correos automáticos con Brevo, tickets de soporte y un asistente con IA.',
       en: 'Digital-services store with a reseller network: Bold payments, wallet, bundles, referrals and gamification (tokens, streaks, medals and rewards), automated Brevo emails, support tickets and an AI assistant.',
+    },
+  },
+  {
+    name: 'Río Grupo Odontológico',
+    shot: gRioDia,
+    gallery: [{src:gRioDia,label:{es:'Agenda por salas (datos ficticios)',en:'Schedule by room (sample data)'}},{src:gRioSemana,label:{es:'Vista semanal',en:'Weekly view'}},{src:gRioNueva,label:{es:'Nueva cita',en:'New appointment'}},{src:gRioPanel,label:{es:'Panel del día',en:'Daily dashboard'}},{src:gRioMovil,label:{es:'En el celular',en:'On mobile'}}],
+    cat: 'custom',
+    isPrivate: true,
+    tech: 'React · TypeScript · Firebase',
+    icon: 'tooth',
+    accent: 'mint',
+    kind: { es: 'App de agendamiento', en: 'Scheduling app' },
+    blurb: {
+      es: 'Agenda para un grupo odontológico con varias salas: avisa si una sala ya está ocupada, sigue el estado de cada cita y muestra a cada doctor el detalle de sus propios pacientes.',
+      en: 'Scheduling for a dental group with several rooms: it flags rooms already taken, tracks each appointment’s status and shows each doctor the details of their own patients.',
     },
   },
   {
