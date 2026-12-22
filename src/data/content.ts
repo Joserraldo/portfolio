@@ -481,6 +481,22 @@ export const projects: Project[] = [
     },
   },
   {
+    name: 'INMAS de Colombia',
+    shot: cardinmaslive,
+    gallery: [{src:gInEd,label:{es:'Editor del catálogo',en:'Catalog editor'}},{src:gInFi,label:{es:'Vista del comprador',en:'Buyer view'}},{src:gInMo,label:{es:'Edición desde el celular',en:'Mobile editing'}},{src:gMail1,label:{es:'Correo: nueva PQRS',en:'Email: new request'}},{src:gMail2,label:{es:'Correo del dominio',en:'Domain email'}}],
+    cat: 'custom',
+    isPrivate: true,
+    tech: 'Next.js · Cloudflare Workers · D1 · R2',
+    icon: 'truck',
+    accent: 'mint',
+    url: 'https://inmasdecolombia.com',
+    kind: { es: 'Plataforma', en: 'Platform' },
+    blurb: {
+      es: 'Panel de administración del catálogo, fichas técnicas y cotizaciones por WhatsApp para insumos industriales.',
+      en: 'An industrial catalog with an admin panel, technical sheets and WhatsApp quote requests.',
+    },
+  },
+  {
     name: 'The Mazon',
     cat: 'custom',
     url: 'https://themazon.com',
@@ -534,22 +550,6 @@ export const projects: Project[] = [
     blurb: {
       es: 'Programa para consultorios odontológicos que funciona sin internet y reemplaza un sistema antiguo: pacientes, agenda, planes de pago, caja y copias automáticas.',
       en: 'Offline software for dental offices that replaces a legacy system: patients, schedule, payment plans, cash register and automatic backups.',
-    },
-  },
-  {
-    name: 'INMAS de Colombia',
-    shot: cardinmaslive,
-    gallery: [{src:gInEd,label:{es:'Editor del catálogo',en:'Catalog editor'}},{src:gInFi,label:{es:'Vista del comprador',en:'Buyer view'}},{src:gInMo,label:{es:'Edición desde el celular',en:'Mobile editing'}},{src:gMail1,label:{es:'Correo: nueva PQRS',en:'Email: new request'}},{src:gMail2,label:{es:'Correo del dominio',en:'Domain email'}}],
-    cat: 'custom',
-    isPrivate: true,
-    tech: 'Next.js · Cloudflare Workers · D1 · R2',
-    icon: 'truck',
-    accent: 'mint',
-    url: 'https://inmasdecolombia.com',
-    kind: { es: 'Plataforma', en: 'Platform' },
-    blurb: {
-      es: 'Panel de administración del catálogo, fichas técnicas y cotizaciones por WhatsApp para insumos industriales.',
-      en: 'An industrial catalog with an admin panel, technical sheets and WhatsApp quote requests.',
     },
   },
   {

@@ -39,6 +39,8 @@ import { useRef, useState } from 'react'
 import { categories, copy, projects } from '../data/content'
 import type { Project, ProjectCategory } from '../data/content'
 import { extra } from '../data/slides'
+import metaEs from '../assets/s-meta-es.webp'
+import metaEn from '../assets/s-meta-en.webp'
 import { useLang } from '../i18n/lang'
 import { ACCENT } from './accents'
 import { fadeUp, stagger, viewport } from './motion'
@@ -79,7 +81,7 @@ function Card({ p }: { p: Project }) {
   const target = detail || p.url || p.code
   const [frame,showFrame]=useState(0)
   const more = Object.entries(extra).find(([k]) => p.name.startsWith(k))?.[1]
-  const slides = [...(p.gallery ?? (p.shot ? [{ src: p.shot, label: { es: p.name, en: p.name } }] : [])), ...(more?.slides ?? [])]
+  const slides = [...(p.name === 'Koralion' ? [{ src: t({ es: metaEs, en: metaEn }), label: { es: 'Meta Tech Provider', en: 'Meta Tech Provider' } }] : []), ...(p.gallery ?? (p.shot ? [{ src: p.shot, label: { es: p.name, en: p.name } }] : [])), ...(more?.slides ?? [])]
   const total = slides.length
   const visible = slides[frame]
   const rail = useRef<HTMLDivElement>(null)

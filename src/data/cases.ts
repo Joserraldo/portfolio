@@ -12,7 +12,7 @@ export const cases = [
   ['CDE Conecta','agents',crm,'De 30 hojas de Excel a un CRM','From a 30-sheet workbook to a CRM','1.º UNAB Venture Challenge','1st UNAB Venture Challenge'],
   ['BUCARATRANSIT','transit',map,'Rutas en vivo y pagos con QR','Live routes and QR fares','Movilidad · equipo de 3','Mobility · team of 3'],
   ['Hidrolavados Solution','hidrolavados',stock,'Procesos del negocio familiar, hechos software','Family business processes turned into software','Negocio familiar','Family business'],
+  ['INMAS de Colombia','inmas',editor,'Del editor a la cotización','From product editor to quote','Cliente','Client work'],
   ['UNAB 360','automation',chat,'Consultas académicas y reservas por chat','Grades and room bookings in chat','Agentes · n8n','Agents · n8n'],
   ['Solar Shield','solar',mars,'Una misión en Marte con datos de la NASA','A Mars mission built on NASA data','NASA Space Apps','NASA Space Apps'],
-  ['INMAS de Colombia','inmas',editor,'Del editor a la cotización','From product editor to quote','Cliente','Client work'],
 ]
