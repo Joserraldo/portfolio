@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+<rect width="800" height="500" fill="#0b1a4b"/>
+<g font-family="monospace" text-anchor="middle" fill="#86caff" font-size="25">
+<text x="400" y="70">YOLOv8   →   EasyOCR   →   FastAPI</text>
+<path fill="none" stroke="#6ce8c4" stroke-width="6" d="M120 194v-65h65m430 0h65v65m0 90v65h-65m-430 0h-65v-65"/>
+<rect x="143" y="153" width="514" height="174" rx="16" fill="#ffcb3d"/>
+<text x="400" y="275" fill="#0b1a4b" font-size="108" font-weight="bold">ABC 123</text>
+<text x="400" y="426" fill="#eef2ff" font-size="31">{"plate": "ABC123"}</text></g></svg>

@@ -14,6 +14,8 @@ import {
   Download,
   Egg,
   ExternalLink,
+  Expand,
+  X,
   Factory,
   Gamepad2,
   GraduationCap,
@@ -33,7 +35,7 @@ import {
   Wrench,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { categories, copy, projects } from '../data/content'
 import type { Project, ProjectCategory } from '../data/content'
 import { useLang } from '../i18n/lang'
@@ -71,6 +73,17 @@ const CAT_ICONS = { briefcase: Briefcase, rocket: Rocket, brain: Brain, radio: R
 
 function Card({ p }: { p: Project }) {
   const { t } = useLang()
+  const dialog = useRef<HTMLDialogElement>(null)
+  const detail = p.name==='INMAS de Colombia'?'#inmas':p.name==='Hidrolavados Solution'?'#hidrolavados':p.name==='Solar Shield'?'#solar':undefined
+  const target = detail || p.url || p.code
+  const [frame,showFrame]=useState(0)
+  const visible=p.gallery?.[frame]
+  const total=p.gallery?.length ?? 0
+  const move=(d:number)=>showFrame(i=>(i+d+total)%total)
+  const step=(key:string)=>{ if(total>1&&key==='ArrowRight')move(1); if(total>1&&key==='ArrowLeft')move(-1) }
+  const enlarge = t({es: 'Ampliar', en: 'Enlarge'})
+  const preview = p.shot && <img src={p.shot} alt="" loading="lazy"
+    className={'block h-full w-full ' + (p.fit ? 'object-contain bg-[#16191f]' : 'object-cover object-top')} />
   const Icon = ICONS[p.icon]
   const a = ACCENT[p.accent]
   const [playing, setPlaying] = useState(false)
@@ -102,7 +115,28 @@ function Card({ p }: { p: Project }) {
           </button>
         )
       ) : p.shot ? (
-        <img src={p.shot} alt="" loading="lazy" className="block aspect-[16/10] w-full border-b border-edge object-cover object-top" />
+        <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-edge">
+          {target ? (
+            <a className="block h-full" href={target} aria-label={p.name} target={detail?"_self":"_blank"} rel="noopener noreferrer">{preview}</a>
+          ) : (
+            <button className="block h-full w-full cursor-zoom-in" aria-label={enlarge+' '+p.name} onClick={()=>dialog.current?.showModal()}>{preview}</button>
+          )}
+          {p.illustration && <span className="pointer-events-none absolute bottom-2 left-2 rounded bg-black/80 px-2 py-1 text-xs text-white">{t({es:'Ilustración IA',en:'AI illustration'})}</span>}
+          <button className="absolute right-2 bottom-2 cursor-zoom-in rounded bg-black/75 p-2 text-white hover:text-gold" aria-label={enlarge+' · '+p.name} onClick={()=>dialog.current?.showModal()}><Expand size={18}/></button>
+          <dialog ref={dialog} onKeyDown={e=>step(e.key)} aria-label={p.name} className="m-auto max-h-[94dvh] max-w-[94vw] rounded-lg bg-panel text-snow backdrop:bg-black/85" onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close()}}>
+            <div className="flex items-center justify-between gap-6 px-4 py-2">
+              <strong>{p.name}</strong>
+              <button className="cursor-pointer p-2" aria-label={t({es:'Cerrar',en:'Close'})} onClick={()=>dialog.current?.close()}><X size={22}/></button>
+            </div>
+            <img loading="lazy" src={visible?.src || p.shot} className="mx-auto max-h-[68dvh] max-w-full object-contain" alt={visible?t(visible.label):p.name}/>
+            {total>1 && <div className="flex items-center justify-center gap-5 pt-3">
+              <button className="cursor-pointer rounded border border-edge px-4 py-1 hover:text-gold" aria-label={t({es:'Anterior',en:'Previous'})} onClick={()=>move(-1)}>←</button>
+              <span className="font-mono text-sm" aria-live="polite">{frame+1} / {total}</span>
+              <button className="cursor-pointer rounded border border-edge px-4 py-1 hover:text-gold" aria-label={t({es:'Siguiente',en:'Next'})} onClick={()=>move(1)}>→</button>
+            </div>}
+            {total>1 && p.gallery && <div className="flex flex-wrap justify-center gap-2 p-3">{p.gallery.map(({src,label},i)=><button key={src} className="cursor-pointer rounded border border-edge px-3 py-2 text-sm aria-pressed:bg-gold aria-pressed:text-panel" aria-pressed={i===frame} onClick={()=>showFrame(i)}>{t(label)}</button>)}</div>}
+          </dialog>
+        </div>
       ) : (
         <div className={`flex aspect-[16/10] w-full items-center justify-center border-b border-edge bg-void/50 ${a.text}`}>
           <Icon size={52} strokeWidth={1.25} aria-hidden className="transition-transform duration-300 group-hover:scale-110" />
@@ -112,10 +146,12 @@ function Card({ p }: { p: Project }) {
         <p className={`flex items-center gap-1.5 text-xs font-semibold ${a.text}`}>
           <Icon size={14} aria-hidden /> {t(p.kind)}
         </p>
-        <h3 className="mt-1.5 text-lg font-semibold text-snow">{p.name}</h3>
+        <h3 className="mt-1.5 text-lg font-semibold text-snow">{target ? <a className="hover:text-gold" href={target} target={detail?"_self":"_blank"} rel="noopener noreferrer">{p.name}</a> : p.name}</h3>
         <p className="mt-1.5 flex-1 text-sm leading-relaxed text-fog">{t(p.blurb)}</p>
         <p className="mt-3 font-mono text-[11px] text-ink-faint">{p.tech}</p>
         <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-edge pt-3 text-sm">
+          {total>1 && p.gallery && <button className="cursor-pointer font-semibold text-gold hover:underline" onClick={()=>dialog.current?.showModal()}>{p.gallery.length} {t({es:'capturas',en:'screenshots'})}</button>}
+          {detail && <a className="font-semibold text-gold hover:underline" href={detail}>{t({es:"Ver caso",en:"Case study"})} →</a>}
           {p.url && (
             <a href={p.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 font-semibold text-gold hover:text-gold-soft">
               <ExternalLink size={14} aria-hidden /> {t(copy.projects.visit)}
@@ -144,7 +180,17 @@ function Card({ p }: { p: Project }) {
 
 export default function Projects() {
   const { t } = useLang()
-  const [cat, setCat] = useState<ProjectCategory>('custom')
+  const [cat, setCat] = useState<ProjectCategory>(() => {
+    const initial = new URLSearchParams(location.search).get('category')
+    return categories.find(c => c.id === initial)?.id ?? 'custom'
+  })
+  function changeCategory(id: ProjectCategory) {
+    setCat(id)
+    const url = new URL(location.href)
+    url.searchParams.set('category', id)
+    url.hash = 'projects'
+    history.replaceState(history.state, '', url)
+  }
   const current = categories.find((c) => c.id === cat)!
   const list = projects.filter((p) => p.cat === cat)
 
@@ -171,7 +217,7 @@ export default function Projects() {
                 type="button"
                 role="tab"
                 aria-selected={on}
-                onClick={() => setCat(c.id)}
+                onClick={() => changeCategory(c.id)}
                 className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-sm font-semibold transition-colors ${
                   on ? 'border-gold bg-gold text-panel' : 'border-edge bg-panel/70 text-fog hover:border-snow/60 hover:text-snow'
                 }`}

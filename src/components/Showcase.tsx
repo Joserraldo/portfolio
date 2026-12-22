@@ -6,7 +6,7 @@ import calendar from '../assets/calaut-agenda-v2.webp'
 import map from '../assets/bt-panel-admin-mapa.webp'
 import chat from '../assets/p-unab360.webp'
 
-const cases = [
+export const cases: [string,string,string,string,string][] = [
   ['CDE Conecta','agents',crm,'TRAKATRA · 1.er puesto en el UNAB Venture Challenge','TRAKATRA · UNAB Venture Challenge winner'],
   ['Calaut.pro','flagship',calendar,'Mi SaaS de reservas para negocios','My booking SaaS for service businesses'],
   ['BUCARATRANSIT','transit',map,'Rutas en vivo y pagos con QR','Live routes and QR payments'],

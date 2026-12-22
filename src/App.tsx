@@ -1,3 +1,4 @@
+import { Inmas, Hidro } from './components/Operations'
 import Credentials from './components/Credentials'
 import { MotionConfig } from 'framer-motion'
 import Automation from './components/Automation'
@@ -13,28 +14,64 @@ import Orchestration from './components/Orchestration'
 import Projects from './components/Projects'
 import Skills from './components/Skills'
 import Timeline from './components/Timeline'
+import VariantSwitch from './components/VariantSwitch'
+
+import { useLayoutEffect, useState } from 'react'
+import { cases } from './data/cases'
+import Work, { Solar } from './components/Work'
+import { useLang } from './i18n/lang'
+
+const details: Record<string, React.ComponentType> = {
+  inmas: Inmas, hidrolavados: Hidro, agents: Conecta, automation: Automation, transit: Bucaratransit, flagship: Flagship, solar: Solar,
+}
 
 export default function App() {
+  const [hash, setHash] = useState(location.hash)
+  const es = useLang().lang === 'es'
+  const id = hash.slice(1)
+  const current = cases.findIndex(item => item[1] === id)
+  const [selected,select]=useState(Math.max(current,0))
+  const Case = current >= 0 ? details[id] : null
+  const next = cases[(current + 1) % cases.length]
+  useLayoutEffect(() => {
+    const sync = () => {
+      const index=cases.findIndex(item => item[1] === location.hash.slice(1))
+      if(index>=0) select(index)
+      setHash(location.hash)
+    }
+    window.addEventListener('hashchange', sync)
+    return () => window.removeEventListener('hashchange', sync)
+  }, [])
+  useLayoutEffect(() => {
+    if (Case || !id) window.scrollTo({top:0,behavior:'instant'})
+    else document.getElementById(id)?.scrollIntoView({behavior:'instant'})
+  }, [Case, id])
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen">
-        <Nav />
-        <main>
-          <Hero />
-          <Conecta />
-          <Automation />
-          <Bucaratransit />
-          <Flagship />
-          <Projects />
-          <Credentials />
-          <Orchestration />
-          <Skills />
-          <Timeline />
-          <BeyondCode />
-          <Contact />
-        </main>
-        <Footer />
-      </div>
+      <Nav />
+      {Case ? <main key={id} className="pt-24">
+        <div className="mx-auto flex max-w-6xl justify-between px-5 font-mono text-sm text-gold">
+          <a href="#work">← {es?'Destacados':'Selected work'}</a>
+          <span>0{current+1} / 0{cases.length}</span>
+        </div>
+        <Case />
+        <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-5 px-5 py-12 text-gold">
+          <a href="#work">← {es?'Volver':'Back'}</a>
+          <a href={'#'+next[1]}>{es?'Siguiente':'Next'} · {next[0]} →</a>
+        </div>
+      </main> : <main>
+        <Hero />
+        <Work index={selected} select={select} />
+        <Projects />
+        <Timeline />
+        <Credentials />
+        <BeyondCode />
+        <Orchestration />
+        <Skills />
+        <Contact />
+      </main>}
+      <Footer />
+      {!Case && <VariantSwitch />}
     </MotionConfig>
   )
 }

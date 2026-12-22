@@ -1,6 +1,42 @@
+import gKor from '../assets/g-koralion.webp'
+import gKorIa from '../assets/g-koralion-ia.webp'
+import gAte from '../assets/g-andkloz-atelier.webp'
+import gArt from '../assets/g-andkloz-art.webp'
+import gArtM from '../assets/g-andkloz-art-catalogo.webp'
+import gMzWeb from '../assets/g-mazon-web.webp'
+import gMzStore from '../assets/g-mazon-mazonstore.webp'
+import gMzTienda from '../assets/g-mazon-tienda.webp'
+import gMzRacha from '../assets/g-mazon-racha.webp'
+import gMzMed from '../assets/g-mazon-medallas.webp'
+import gMail1 from '../assets/g-inmas-correo-pqrs.webp'
+import gMail2 from '../assets/g-inmas-correo-bienvenida.webp'
+import gHWeb from '../assets/g-hidro-web.webp'
+import gInEd from '../assets/inmas-editor.png'
+import gInFi from '../assets/inmas-ficha.png'
+import gInMo from '../assets/inmas-movil.png'
+import gHOr from '../assets/hidro-orden.png'
+import gHSt from '../assets/hidro-stock.png'
+import gHTe from '../assets/hidro-tecnico.png'
+import gHTa from '../assets/hidro-taller.png'
+import editShot from '../assets/02-modo-editar.png'
+import reviewShot from '../assets/05-dashboard.png'
+import commentShot from '../assets/07-comentar.png'
+import fleetShot from '../assets/flota.png'
+import catalogShot from '../assets/catalogo.png'
+import ocr from '../assets/ocr.svg'
+import cardpos from '../assets/card-pos.webp'
+import cardesp from '../assets/card-esp.webp'
+import cardmetro from '../assets/card-metro.webp'
+import cardnotebooks from '../assets/card-notebooks.webp'
+import cardclipboard from '../assets/card-clipboard.webp'
+import cardyt from '../assets/card-yt.webp'
+import cardbudget from '../assets/card-budget.webp'
+import cardodonto from '../assets/card-odonto.webp'
+import cardandkloz from '../assets/card-andkloz.webp'
+import cardinmaslive from '../assets/inmas-editor.png'
 import type { L } from '../i18n/lang'
 
-import hidroShot from '../assets/p-hidrolavados.webp'
+import hidroShot from '../assets/hidro-taller.png'
 import kskinShot from '../assets/p-kskin.webp'
 import bordadosShot from '../assets/p-bordados.webp'
 import factoryShot from '../assets/p-factory.webp'
@@ -15,7 +51,7 @@ import urbanShot from '../assets/p-urban.webp'
 import mazonShot from '../assets/p-mazon.webp'
 import unab360Shot from '../assets/p-unab360.webp'
 import smartcityShot from '../assets/p-smartcity.webp'
-import nasaShot from '../assets/p-nasa.webp'
+import nasaShot from '../assets/solar-juego.png'
 import n8nRouter from '../assets/n8n-00-router.webp'
 import n8nRag from '../assets/n8n-01-rag.webp'
 import n8nCalendario from '../assets/n8n-02-calendario.webp'
@@ -72,7 +108,9 @@ export const PROFILE = {
 
 export const copy = {
   nav: {
-    ai: { es: 'IA', en: 'AI' },
+    work: { es: 'Destacados', en: 'Selected work' },
+    credentials: { es: 'Credenciales', en: 'Credentials' },
+    ai: { es: 'Cómo trabajo', en: 'Process' },
     agents: { es: 'CDE Conecta', en: 'CDE Conecta' },
     automation: { es: 'Automatización', en: 'Automation' },
     transit: { es: 'BUCARATRANSIT', en: 'BUCARATRANSIT' },
@@ -88,8 +126,8 @@ export const copy = {
   },
   hero: {
     role: {
-      es: 'Desarrollador full-stack · Orquestación de agentes de IA',
-      en: 'Full-stack developer · AI agent orchestration',
+      es: 'Desarrollador full-stack · Fundador de Calaut.pro',
+      en: 'Full-stack developer · Founder of Calaut.pro',
     },
     blurb: {
       es: 'Fundé Calaut.pro para que los clientes reserven directamente en la web de cada negocio. Con TRAKATRA ganamos el UNAB Venture Challenge 2026 con CDE Conecta, un CRM para acompañar a emprendedores.',
@@ -144,10 +182,10 @@ export const copy = {
     },
   },
   ai: {
-    title: { es: 'IA y orquestación', en: 'AI & orchestration' },
+    title: { es: 'Cómo trabajo', en: 'How I work' },
     lead: {
-      es: 'Ahora paso más tiempo planeando que tecleando. La calidad sale de cómo se reparte y se revisa el trabajo.',
-      en: 'I now spend more time planning than typing. Quality comes from how the work is split and reviewed.',
+      es: 'Antes de automatizar una tarea, defino los datos que necesita, qué puede decidir el modelo y qué debe comprobar el código.',
+      en: 'Before automating a task, I define the data it needs, what the model can decide and what the code must verify.',
     },
     processTitle: { es: 'Cómo trabajo con agentes', en: 'How I work with agents' },
     toolsTitle: { es: 'Qué manejo', en: 'What I work with' },
@@ -221,8 +259,8 @@ export const copy = {
       },
       cpTitle: { es: 'Programación competitiva', en: 'Competitive programming' },
       cpBody: {
-        es: 'Hago parte de la selección de la UNAB y compito en la Maratón Nacional de Programación ACIS/REDIS (2025 y 2026). También armo PCs por gusto.',
-        en: 'I am on UNAB’s team and compete in the ACIS/REDIS National Programming Marathon (2025 and 2026). I also build PCs for fun.',
+        es: 'Hago parte de la selección de la UNAB y compito en la Maratón Nacional de Programación ACIS/REDIS (2025 y 2026).',
+        en: 'I am on UNAB’s team and compete in the ACIS/REDIS National Programming Marathon (2025 and 2026).',
       },
       cpAlt25: { es: 'José con su equipo en la Maratón de Programación 2025', en: 'José with his team at the 2025 Programming Marathon' },
       cpAlt26: { es: 'José con su equipo en la Maratón de Programación 2026', en: 'José with his team at the 2026 Programming Marathon' },
@@ -397,7 +435,10 @@ export interface Project {
   url?: string
   code?: string
   isPrivate?: boolean
+  gallery?: {src:string; label:L}[]
   shot?: string
+  illustration?: boolean
+  fit?: boolean
   video?: string
   tech: string
   icon:
@@ -413,12 +454,39 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    name: 'Koralion', cat: 'custom', url: 'https://koralion.org', isPrivate: true,
-    tech: 'TypeScript', icon: 'sparkles', accent: 'mint',
+    name: 'Koralion',
+    shot: gKor,
+    gallery: [{src:gKor,label:{es:'Agencia · Meta Tech Provider',en:'Agency · Meta Tech Provider'}},{src:gKorIa,label:{es:'Asistentes de IA para WhatsApp',en:'AI assistants for WhatsApp'}}], cat: 'custom', url: 'https://koralion.org', isPrivate: true,
+    tech: 'React · Three.js · Cloudflare Workers', icon: 'sparkles', accent: 'mint',
     kind: { es: 'Sitio web', en: 'Website' },
     blurb: {
-      es: 'Sitio de Koralion para presentar sus servicios de IA, desarrollo de software a medida y marketing.',
-      en: 'Koralion’s website for its AI, custom software development and marketing services.',
+      es: 'Nuestra agencia, con Erick García: somos orgullosamente Meta Tech Provider. Asistentes de IA en WhatsApp, software a medida y marketing digital.',
+      en: 'Our agency, with Erick García: we are proud to be a Meta Tech Provider. WhatsApp AI assistants, custom software and digital marketing.',
+    },
+  },
+  {
+    name: 'Andkloz Atelier',
+    shot: cardandkloz,
+    gallery: [{src:gAte,label:{es:'Portada del atelier',en:'Atelier home'}}],
+    cat: 'custom', url: 'https://andkloz.com', isPrivate: true,
+    tech: 'Next.js · Cloudflare Workers · D1 · R2',
+    icon: 'shirt', accent: 'coral',
+    kind: { es: 'Catálogo de moda', en: 'Fashion catalog' },
+    blurb: {
+      es: 'Atelier de Bucaramanga. El catálogo reúne las colecciones de corsets, vestidos y conjuntos, con una sección dedicada a novias.',
+      en: 'A Bucaramanga atelier showcasing its corsets, dresses and sets alongside a dedicated bridal collection.',
+    },
+  },
+  {
+    name: 'Andkloz Art',
+    cat: 'custom', url: 'https://andkloz.com/crochet', isPrivate: true,
+    shot: gArt,
+    gallery: [{src:gArt,label:{es:'Portada',en:'Home'}},{src:gArtM,label:{es:'Vista en el celular',en:'Phone view'}}],
+    tech: 'Next.js · Cloudflare Workers', icon: 'sparkles', accent: 'violet',
+    kind: { es: 'Arte en crochet', en: 'Crochet art' },
+    blurb: {
+      es: 'La otra marca de Andkloz, con identidad propia: amigurumis tejidos a mano y sus personajes.',
+      en: 'Andkloz’s second brand, with its own identity: handmade amigurumi and their characters.',
     },
   },
   {
@@ -427,13 +495,14 @@ export const projects: Project[] = [
     url: 'https://hidrolavados.com',
     isPrivate: true,
     shot: hidroShot,
-    tech: 'Next.js · Firebase · Supabase',
+    gallery: [{src:gHWeb,label:{es:'Sitio público',en:'Website'}},{src:gHTa,label:{es:'Recepción en el taller',en:'Workshop intake'}},{src:gHSt,label:{es:'Inventario de repuestos',en:'Parts inventory'}},{src:gHOr,label:{es:'Salida de repuesto a una orden',en:'Part allocated to an order'}},{src:gHTe,label:{es:'Interfaz de técnicos',en:'Technician view'}}],
+    tech: 'Next.js · Supabase · Cloudflare Workers · Android',
     icon: 'wrench',
     accent: 'gold',
     kind: { es: 'Sitio y panel', en: 'Site & panel' },
     blurb: {
-      es: 'Plataforma para un taller de hidrolavadoras Kärcher Gold Partner: catálogo, alquileres, seguimiento de reparaciones y boletas con fotos.',
-      en: 'Platform for a Kärcher Gold Partner pressure-washer shop: catalog, rentals, repair tracking and photo receipts.',
+      es: 'Órdenes de reparación, inventario por unidad y seguimiento fotográfico desde la interfaz móvil de técnicos.',
+      en: 'Repair orders, unit-level parts inventory and photo updates from the mobile technician interface.',
     },
   },
   {
@@ -442,17 +511,19 @@ export const projects: Project[] = [
     url: 'https://themazon.com',
     isPrivate: true,
     shot: mazonShot,
+    gallery: [{src:gMzWeb,label:{es:'Tienda',en:'Store'}},{src:gMzStore,label:{es:'Nivel, tokens y medallas',en:'Level, tokens and medals'}},{src:gMzTienda,label:{es:'Canje de recompensas',en:'Reward redemption'}},{src:gMzRacha,label:{es:'Metas de racha',en:'Streak goals'}},{src:gMzMed,label:{es:'Panel: tienda de medallas',en:'Admin: medal store'}}],
     tech: 'Cloudflare Pages · Workers · D1 · Bold · Brevo',
     icon: 'store',
     accent: 'coral',
     kind: { es: 'E-commerce en producción', en: 'Live e-commerce' },
     blurb: {
-      es: 'Tienda de servicios digitales con red de distribuidores: pagos con Bold, billetera, combos, referidos, cupones y tarjetas de regalo, correos automáticos con Brevo, tickets de soporte y un asistente con IA.',
-      en: 'Digital-services store with a reseller network: Bold payments, wallet, bundles, referrals, coupons and gift cards, automated Brevo emails, support tickets and an AI assistant.',
+      es: 'Tienda de servicios digitales con red de distribuidores: pagos con Bold, billetera, combos, referidos y un sistema de gamificación (tokens, rachas, medallas y canjes), correos automáticos con Brevo, tickets de soporte y un asistente con IA.',
+      en: 'Digital-services store with a reseller network: Bold payments, wallet, bundles, referrals and gamification (tokens, streaks, medals and rewards), automated Brevo emails, support tickets and an AI assistant.',
     },
   },
   {
     name: 'OdontoManager',
+    shot: cardodonto,
     cat: 'custom',
     isPrivate: true,
     tech: 'Tauri · Rust · SQLite',
@@ -467,16 +538,18 @@ export const projects: Project[] = [
   },
   {
     name: 'INMAS de Colombia',
+    shot: cardinmaslive,
+    gallery: [{src:gInEd,label:{es:'Editor del catálogo',en:'Catalog editor'}},{src:gInFi,label:{es:'Vista del comprador',en:'Buyer view'}},{src:gInMo,label:{es:'Edición desde el celular',en:'Mobile editing'}},{src:gMail1,label:{es:'Correo: nueva PQRS',en:'Email: new request'}},{src:gMail2,label:{es:'Correo del dominio',en:'Domain email'}}],
     cat: 'custom',
     isPrivate: true,
-    tech: 'Next.js · PostgreSQL · Cloudflare',
+    tech: 'Next.js · Cloudflare Workers · D1 · R2',
     icon: 'truck',
     accent: 'mint',
-    building: true,
+    url: 'https://inmasdecolombia.com',
     kind: { es: 'Plataforma', en: 'Platform' },
     blurb: {
-      es: 'Sitio, catálogo y cotizador para una empresa de insumos de alimentación animal, con paneles para conductores, clientes y proveedores en camino.',
-      en: 'Site, catalog and quote tool for an animal-feed supplier, with driver, client and supplier panels on the way.',
+      es: 'Panel de administración del catálogo, fichas técnicas y cotizaciones por WhatsApp para insumos industriales.',
+      en: 'An industrial catalog with an admin panel, technical sheets and WhatsApp quote requests.',
     },
   },
   {
@@ -513,7 +586,8 @@ export const projects: Project[] = [
     name: 'Urban Mobility Hub',
     cat: 'product',
     code: 'https://github.com/Joserraldo/urban-mobility-hub',
-    shot: urbanShot,
+    shot: fleetShot,
+    gallery: [{src:fleetShot,label:{es:'Mapa de la flota simulada',en:'Simulated fleet map'}},{src:catalogShot,label:{es:'Catálogo de vehículos',en:'Vehicle catalog'}},{src:urbanShot,label:{es:'Vista general',en:'Overview'}}],
     tech: 'TypeScript · PWA · YOLOv8n-ONNX · SSE · Brevo',
     icon: 'bus',
     accent: 'mint',
@@ -525,17 +599,17 @@ export const projects: Project[] = [
   },
   {
     name: 'Solar Shield',
-    url: 'https://nasa-space-apps-2026.santiago031541.workers.dev',
+    url: 'https://solar-shield.web-ap.workers.dev',
     cat: 'product',
     code: 'https://github.com/Joserraldo/nasa-space-apps-2026',
     shot: nasaShot,
-    tech: 'React · Three.js · TypeScript · Vitest · Playwright',
+    tech: 'Vite · Three.js · TypeScript · Vitest · Playwright',
     icon: 'satellite',
     accent: 'sky',
     kind: { es: 'NASA Space Apps 2026', en: 'NASA Space Apps 2026' },
     blurb: {
-      es: 'Juego web donde un niño dirige una base en Marte, habla con una tripulación de expertos y sobrevive a tormentas solares con datos de NASA. Equipo de 6: hice los agentes expertos, la integración, QA y el despliegue.',
-      en: 'Web game where a kid runs a Mars base, talks to a crew of experts and survives solar storms using NASA data. Team of 6: I built the expert agents, integration, QA and deployment.',
+      es: 'Juego web donde un niño dirige una base en Marte, habla con una tripulación de expertos y sobrevive a tormentas solares con datos de NASA. Equipo de 6: programé las respuestas de los especialistas con reglas, la integración, QA y el despliegue.',
+      en: 'Web game where a kid runs a Mars base, talks to a crew of experts and survives solar storms using NASA data. Team of 6: I worked on rule-based dialogue, integration, QA and deployment.',
     },
   },
   {
@@ -559,17 +633,26 @@ export const projects: Project[] = [
     url: 'https://nexia-firebase.web.app',
     isPrivate: true,
     shot: nexiaShot,
-    tech: 'Firebase · Auth · Realtime DB',
+    tech: 'React · TypeScript · Firebase Hosting',
     icon: 'graduation',
     accent: 'violet',
     kind: { es: 'Hackatón para fundación', en: 'Foundation hackathon' },
     blurb: {
-      es: 'Plataforma educativa con formación gamificada para una fundación sin ánimo de lucro.',
-      en: 'Educational platform with gamified learning for a non-profit foundation.',
+      es: 'Diez minijuegos para practicar cálculo, memoria y reconocimiento visual. Prototipo con progreso local y panel docente de demostración.',
+      en: 'Ten games for practicing numeracy, memory and visual recognition. A prototype with local progress and a sample teacher dashboard.',
     },
   },
   {
-    name: 'Huevos dañados',
+    name: 'Detector de placas', shot: ocr,
+    cat: 'ai',
+    code: 'https://github.com/Joserraldo/Deployment-Mobile-Yolo',
+    tech: 'YOLOv8 · EasyOCR · FastAPI',
+    icon: 'city', accent: 'sky',
+    kind: { es: 'Visión por computador', en: 'Computer vision' },
+    blurb: { es: 'Adaptación de un proyecto educativo de adiacla. La app Expo permite congelar un fotograma o detectar en modo continuo. Diagrama con datos ficticios.', en: 'Adapted from an educational project by adiacla. The Expo app supports freeze-frame and continuous detection. Diagram uses sample data.' },
+  },
+  {
+    name: 'Inspección de huevos con YOLO',
     cat: 'ai',
     code: 'https://github.com/Joserraldo/damaged_eggs_CNN',
     shot: huevosShot,
@@ -611,7 +694,7 @@ export const projects: Project[] = [
     },
   },
   {
-    name: 'Dígitos con CNN',
+    name: 'MNIST · Dígitos manuscritos',
     cat: 'ai',
     code: 'https://github.com/Joserraldo/reconocimiento-numeros-mnist',
     shot: mnistShot,
@@ -625,7 +708,8 @@ export const projects: Project[] = [
     },
   },
   {
-    name: 'Ciencia de datos',
+    name: 'Laboratorio de datos',
+    shot: cardnotebooks, illustration: true,
     cat: 'ai',
     code: 'https://github.com/Joserraldo/Apuntes-ciencia-de-datos-',
     tech: 'Python · pandas · scikit-learn · Jupyter',
@@ -639,6 +723,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Metro y salud',
+    shot: cardmetro, illustration: true,
     cat: 'ai',
     code: 'https://github.com/Joserraldo/proyecto-IA-MetroPT-3',
     tech: 'Python · Streamlit · Expo',
@@ -653,7 +738,6 @@ export const projects: Project[] = [
   {
     name: 'SmartCity BGA',
     cat: 'iot',
-    url: 'https://smartcitybga.duckdns.org',
     code: 'https://github.com/juan46buitrago/smartcity-iot',
     shot: smartcityShot,
     tech: 'MQTT · Node-RED · InfluxDB · Grafana · ESP32',
@@ -681,6 +765,7 @@ export const projects: Project[] = [
   },
   {
     name: 'IoT Learning',
+    shot: cardesp, illustration: true,
     cat: 'iot',
     code: 'https://github.com/Joserraldo/Iot_learning',
     tech: 'ESP32 · MQTT · AMQP · CoAP',
@@ -721,6 +806,7 @@ export const projects: Project[] = [
   },
   {
     name: 'ArepasMas POS',
+    shot: cardpos, fit: true,
     cat: 'tools',
     isPrivate: true,
     tech: 'Kotlin · Jetpack Compose · Hilt',
@@ -733,7 +819,16 @@ export const projects: Project[] = [
     },
   },
   {
+    name: 'CopyDiff',
+    shot: commentShot, fit:true, cat:'tools', isPrivate:true,
+    gallery: [{src:commentShot,label:{es:'Comentario sobre la página',en:'On-page feedback'}},{src:editShot,label:{es:'Edición directa',en:'Inline editing'}},{src:reviewShot,label:{es:'Revisión de cambios',en:'Review changes'}}],
+    tech:'Node.js · JavaScript · CLI',icon:'clipboard',accent:'violet',
+    kind:{es:'Revisión de contenido',en:'Content review'},
+    blurb:{es:'El cliente señala un bloque de la página y propone un cambio. El desarrollador revisa las diferencias y aplica las correcciones aprobadas desde la terminal.',en:'Clients point to a section of the page and suggest edits. Developers review the changes and apply approved copy from the command line.'},
+  },
+  {
     name: 'Clipboard File Injector',
+    shot: cardclipboard, fit: true,
     cat: 'tools',
     code: 'https://github.com/Joserraldo/clipboard-file-injector',
     tech: 'JavaScript · Chrome MV3',
@@ -747,6 +842,7 @@ export const projects: Project[] = [
   },
   {
     name: 'YT Downloader',
+    shot: cardyt, fit: true,
     cat: 'tools',
     code: 'https://github.com/Joserraldo/ytdownloader',
     tech: 'Python · ffmpeg',
@@ -759,7 +855,8 @@ export const projects: Project[] = [
     },
   },
   {
-    name: 'budget_laravel',
+    name: 'Budget · Laravel',
+    shot: cardbudget,
     cat: 'tools',
     code: 'https://github.com/Joserraldo/budget_laravel',
     tech: 'PHP · Laravel · MySQL',
@@ -865,7 +962,7 @@ export const flagship = {
     },
   ] as { src: string; caption: L }[],
   metrics: [
-    { value: '43', label: { es: 'Cloud Functions', en: 'Cloud Functions' } },
+    { value: '5', label: { es: 'pasos para reservar', en: 'booking steps' } },
     { value: '25', label: { es: 'rutas con reglas de seguridad', en: 'rule-protected paths' } },
     { value: '4', label: { es: 'industrias activas', en: 'live industries' } },
     { value: '2-way', label: { es: 'sync Google Calendar', en: 'Google Calendar sync' } },
@@ -891,8 +988,8 @@ export const milestones: Milestone[] = [
     title: { es: 'NASA Space Apps Challenge 2026', en: 'NASA Space Apps Challenge 2026' },
     org: { es: 'Solar Shield · Galactic Problem Solver', en: 'Solar Shield · Galactic Problem Solver' },
     body: {
-      es: 'Juego educativo con datos de NASA, hecho en 48 horas por un equipo de 6. Certificado de participación destacada.',
-      en: 'Educational game built on NASA data in 48 hours by a team of 6. Certificate for outstanding participation.',
+      es: 'Juego educativo con datos de NASA, creado por un equipo de seis. Certificado de participación destacada.',
+      en: 'Educational game built with NASA data by a team of six. Certificate for outstanding participation.',
     },
     when: { es: 'nov 2026', en: 'Nov 2026' },
   },
@@ -957,8 +1054,8 @@ export const milestones: Milestone[] = [
     title: { es: 'Hackatón para fundación', en: 'Foundation hackathon' },
     org: { es: 'Nexia+', en: 'Nexia+' },
     body: {
-      es: 'Plataforma educativa para una fundación, construida en Firebase.',
-      en: 'Educational platform for a foundation, built on Firebase.',
+      es: 'Plataforma educativa para una fundación, publicada en Firebase Hosting.',
+      en: 'Educational platform for a foundation, deployed on Firebase Hosting.',
     },
     when: { es: 'oct 2025', en: 'Oct 2025' },
   },
@@ -1109,7 +1206,7 @@ export const transit = {
   code: 'https://github.com/JaimeMrF/bus_unab',
   facts: [
     { value: '60 s', label: { es: 'de vida por QR, de un solo uso', en: 'QR lifetime, single use' } },
-    { value: '88', label: { es: 'pruebas automatizadas', en: 'automated tests' } },
+    { value: '3', label: { es: 'integrantes del equipo', en: 'team members' } },
     { value: '2', label: { es: 'plataformas: Android e iOS', en: 'platforms: Android and iOS' } },
     { value: '0', label: { es: 'hardware extra en el bus', en: 'extra hardware on the bus' } },
   ],
@@ -1278,3 +1375,5 @@ export const automation = {
     { name: 'Santiago Cabeza', role: { es: 'Infraestructura en AWS, despliegue y primer frontend', en: 'AWS infrastructure, deployment and first frontend' } },
   ],
 }
+
+

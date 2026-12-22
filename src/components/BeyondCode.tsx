@@ -1,3 +1,4 @@
+import PC from './PC'
 import { motion } from 'framer-motion'
 import { Baby, Code2, Medal, Sparkles } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
@@ -107,6 +108,7 @@ export default function BeyondCode() {
             )
           })}
         </motion.div>
+        <PC />
       </div>
     </section>
   )
