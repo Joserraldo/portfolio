@@ -4,23 +4,23 @@ import { useLang } from '../i18n/lang'
 import { cases } from '../data/cases'
 import mars from '../assets/solar-juego.png'
 
-export default function Work({index,select}:{index:number,select:(index:number)=>void}){
-  const {lang}=useLang()
-  const es=lang==='es'
-  const [name,id,src]=cases[index]
-  return <section id="work" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-    <h2 className="mb-8 text-5xl font-bold sm:text-6xl">{es?'Proyectos destacados':'Selected work'}</h2>
-    <div className="grid items-center gap-6 md:grid-cols-[1fr_1.42fr] md:gap-12">
-      <div>{cases.map(([title,key,,spanish,english],i)=>
-        <button key={key} onClick={()=>select(i)} aria-pressed={index===i}
-          className="flex w-full cursor-pointer items-center gap-4 border-t border-snow/25 py-3 text-left text-fog hover:text-snow aria-pressed:text-gold">
-          <span className="font-mono text-xs">0{i+1}</span>
-          <span><strong className="block text-lg">{title}</strong><span className="text-sm">{es?spanish:english}</span></span>
-        </button>)}</div>
-      <a className="group min-w-0" href={'#'+id} aria-live="polite">
-        <img key={src} src={src} alt="" className="rise aspect-video w-full border border-snow/40 bg-panel object-contain"/>
-        <span className="mt-3 flex items-center justify-between font-semibold text-gold group-hover:underline">{es?'Ver caso':'View case study'} · {name}<ArrowUpRight/></span>
-      </a>
+export default function Work(){
+  const es=useLang().lang==='es'
+  return <section id="work" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6">
+    <h2 className="mb-2 text-5xl font-bold sm:text-6xl">{es?'Proyectos destacados':'Selected work'}</h2>
+    <p className="mb-8 text-fog">{es?'Toca uno para ver el caso con capturas.':'Open one to see the case study with screenshots.'}</p>
+    <div className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4">
+      {cases.map(([name,id,src,esLine,enLine,esTag,enTag],i)=>
+        <a key={id} href={'#'+id} className={'group flex w-[82%] shrink-0 snap-center flex-col overflow-hidden rounded-lg border border-edge bg-panel transition hover:-translate-y-1 hover:border-gold sm:w-auto'+(i===0?' lg:col-span-2':'')}>
+          <div className={'relative aspect-video w-full overflow-hidden'+(i===0?' lg:aspect-auto lg:min-h-64 lg:flex-1':'')}>
+            <img src={src} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"/>
+          </div>
+          <div className="p-4">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-mint">{es?esTag:enTag}</p>
+            <h3 className="mt-1 flex items-center justify-between gap-2 text-xl font-semibold text-snow group-hover:text-gold">{name}<ArrowUpRight size={18} className="shrink-0" aria-hidden/></h3>
+            <p className="mt-1 text-sm text-fog">{es?esLine:enLine}</p>
+          </div>
+        </a>)}
     </div>
   </section>
 }

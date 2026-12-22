@@ -1,3 +1,4 @@
+import Highlights from './components/Highlights'
 import { Inmas, Hidro } from './components/Operations'
 import Credentials from './components/Credentials'
 import { MotionConfig } from 'framer-motion'
@@ -30,13 +31,10 @@ export default function App() {
   const es = useLang().lang === 'es'
   const id = hash.slice(1)
   const current = cases.findIndex(item => item[1] === id)
-  const [selected,select]=useState(Math.max(current,0))
   const Case = current >= 0 ? details[id] : null
   const next = cases[(current + 1) % cases.length]
   useLayoutEffect(() => {
     const sync = () => {
-      const index=cases.findIndex(item => item[1] === location.hash.slice(1))
-      if(index>=0) select(index)
       setHash(location.hash)
     }
     window.addEventListener('hashchange', sync)
@@ -61,7 +59,8 @@ export default function App() {
         </div>
       </main> : <main>
         <Hero />
-        <Work index={selected} select={select} />
+        <Highlights />
+        <Work />
         <Projects />
         <Timeline />
         <Credentials />

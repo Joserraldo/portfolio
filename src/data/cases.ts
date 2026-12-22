@@ -6,12 +6,13 @@ import map from '../assets/bt-panel-admin-mapa.webp'
 import chat from '../assets/p-unab360.webp'
 import mars from '../assets/solar-juego.png'
 
+// [nombre, ancla, imagen, frase es, frase en, etiqueta es, etiqueta en]
 export const cases = [
-  ['Calaut.pro','flagship',calendar,'Reservas y agenda para negocios','Online booking for service businesses'],
-  ['CDE Conecta','agents',crm,'De 30 hojas de Excel a un CRM','From a 30-sheet workbook to a CRM'],
-  ['Hidrolavados Solution','hidrolavados',stock,'De la orden de reparación al repuesto','From repair order to parts inventory'],
-  ['INMAS de Colombia','inmas',editor,'Del editor a la cotización','From product editor to quote'],
-  ['Solar Shield','solar',mars,'Una misión en Marte con datos de la NASA','A Mars mission built on NASA data'],
-  ['BUCARATRANSIT','transit',map,'Rutas en vivo y pagos con QR','Live routes and QR fares'],
-  ['UNAB 360','automation',chat,'Consultas académicas y reservas por chat','Grades and room bookings in chat'],
+  ['Calaut.pro','flagship',calendar,'Reservas y agenda para negocios','Online booking for service businesses','Mi SaaS','My SaaS'],
+  ['CDE Conecta','agents',crm,'De 30 hojas de Excel a un CRM','From a 30-sheet workbook to a CRM','1.º UNAB Venture Challenge','1st UNAB Venture Challenge'],
+  ['BUCARATRANSIT','transit',map,'Rutas en vivo y pagos con QR','Live routes and QR fares','Movilidad · equipo de 3','Mobility · team of 3'],
+  ['Hidrolavados Solution','hidrolavados',stock,'Procesos del negocio familiar, hechos software','Family business processes turned into software','Negocio familiar','Family business'],
+  ['UNAB 360','automation',chat,'Consultas académicas y reservas por chat','Grades and room bookings in chat','Agentes · n8n','Agents · n8n'],
+  ['Solar Shield','solar',mars,'Una misión en Marte con datos de la NASA','A Mars mission built on NASA data','NASA Space Apps','NASA Space Apps'],
+  ['INMAS de Colombia','inmas',editor,'Del editor a la cotización','From product editor to quote','Cliente','Client work'],
 ]

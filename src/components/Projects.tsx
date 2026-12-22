@@ -186,11 +186,13 @@ export default function Projects() {
   })
   function changeCategory(id: ProjectCategory) {
     setCat(id)
+    setAll(false)
     const url = new URL(location.href)
     url.searchParams.set('category', id)
     url.hash = 'projects'
     history.replaceState(history.state, '', url)
   }
+  const [all, setAll] = useState(false)
   const current = categories.find((c) => c.id === cat)!
   const list = projects.filter((p) => p.cat === cat)
 
@@ -231,10 +233,18 @@ export default function Projects() {
         <p className="mt-4 text-fog">{t(current.blurb)}</p>
 
         <div key={cat} role="tabpanel" className="rise mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {list.map((p) => (
-            <Card key={p.name} p={p} />
+          {list.map((p, i) => (
+            <div key={p.name} className={all || i < 3 ? '' : i < 6 ? 'max-sm:hidden' : 'hidden'}>
+              <Card p={p} />
+            </div>
           ))}
         </div>
+        {list.length > 3 && (
+          <button type="button" aria-expanded={all} onClick={() => setAll((v) => !v)}
+            className={'mx-auto mt-8 block cursor-pointer rounded-lg border border-snow/50 px-6 py-2.5 text-sm font-semibold text-snow hover:border-gold hover:text-gold' + (list.length > 6 ? '' : ' sm:hidden')}>
+            {all ? t({ es: 'Ver menos', en: 'Show less' }) : t({ es: 'Ver los ' + list.length + ' proyectos', en: 'Show all ' + list.length + ' projects' })}
+          </button>
+        )}
       </div>
     </section>
   )
