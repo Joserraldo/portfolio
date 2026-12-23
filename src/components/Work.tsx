@@ -1,7 +1,7 @@
 import plan from '../assets/solar-plan.png'
 import { ArrowRight } from 'lucide-react'
 import { useLang } from '../i18n/lang'
-import { cases } from '../data/cases'
+import { cases, classProject } from '../data/cases'
 import mars from '../assets/solar-juego.png'
 
 export default function Work(){
@@ -23,6 +23,15 @@ export default function Work(){
           </div>
         </a>)}
     </div>
+    <a href={'#'+classProject[1]} className="group mt-6 flex flex-col gap-4 rounded-lg border border-edge p-4 transition hover:border-gold sm:flex-row sm:items-center">
+      <img src={classProject[2]} alt="" loading="lazy" className="aspect-video w-full rounded object-cover object-top sm:w-40"/>
+      <div className="flex-1">
+        <p className="font-mono text-[11px] uppercase tracking-wider text-mint">{es?classProject[5]:classProject[6]}</p>
+        <h3 className="mt-1 text-lg font-semibold text-snow group-hover:text-gold">{classProject[0]}</h3>
+        <p className="text-sm text-fog">{es?classProject[3]:classProject[4]}</p>
+      </div>
+      <span className="inline-flex items-center gap-2 font-semibold text-gold">{es?'Ver el proyecto':'See the project'} <ArrowRight size={17} aria-hidden/></span>
+    </a>
   </section>
 }
 

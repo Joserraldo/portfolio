@@ -78,7 +78,7 @@ const CAT_ICONS = { briefcase: Briefcase, rocket: Rocket, brain: Brain, radio: R
 function Card({ p }: { p: Project }) {
   const { t } = useLang()
   const dialog = useRef<HTMLDialogElement>(null)
-  const detail = p.name==='INMAS de Colombia'?'#inmas':p.name==='Hidrolavados Solution'?'#hidrolavados':p.name==='Solar Shield'?'#solar':undefined
+  const detail = p.name==='INMAS de Colombia'?'#inmas':p.name==='Hidrolavados Solution'?'#hidrolavados':p.name==='The Mazon'?'#mazon':p.name==='Solar Shield'?'#solar':undefined
   const target = detail || p.url || p.code
   const [frame,showFrame]=useState(0)
   const more = Object.entries(extra).find(([k]) => p.name.startsWith(k))?.[1]

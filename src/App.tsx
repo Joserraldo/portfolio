@@ -1,5 +1,6 @@
 import Highlights from './components/Highlights'
-import { Inmas } from './components/Operations'
+import Inmas from './components/Inmas'
+import Mazon from './components/Mazon'
 import Hidrolavados from './components/Hidrolavados'
 import Credentials from './components/Credentials'
 import { MotionConfig } from 'framer-motion'
@@ -19,12 +20,12 @@ import Timeline from './components/Timeline'
 import VariantSwitch from './components/VariantSwitch'
 
 import { useLayoutEffect, useState } from 'react'
-import { cases } from './data/cases'
+import { cases, classProject } from './data/cases'
 import Work, { Solar } from './components/Work'
 import { useLang } from './i18n/lang'
 
 const details: Record<string, React.ComponentType> = {
-  inmas: Inmas, hidrolavados: Hidrolavados, agents: Conecta, automation: Automation, transit: Bucaratransit, flagship: Flagship, solar: Solar,
+  inmas: Inmas, mazon: Mazon, hidrolavados: Hidrolavados, agents: Conecta, automation: Automation, transit: Bucaratransit, flagship: Flagship, solar: Solar,
 }
 
 export default function App() {
@@ -32,7 +33,8 @@ export default function App() {
   const es = useLang().lang === 'es'
   const id = hash.slice(1)
   const current = cases.findIndex(item => item[1] === id)
-  const Case = current >= 0 ? details[id] : null
+  const isClass = id === classProject[1]
+  const Case = current >= 0 || isClass ? details[id] : null
   const next = cases[(current + 1) % cases.length]
   useLayoutEffect(() => {
     const sync = () => {
@@ -51,7 +53,7 @@ export default function App() {
       {Case ? <main key={id} className="pt-24">
         <div className="mx-auto flex max-w-6xl justify-between px-5 font-mono text-sm text-gold">
           <a href="#work">← {es?'Destacados':'Selected work'}</a>
-          <span>0{current+1} / 0{cases.length}</span>
+          <span>{isClass ? (es?'Proyecto de clase':'Class project') : `0${current+1} / 0${cases.length}`}</span>
         </div>
         <Case />
         <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-5 px-5 py-12 text-gold">

@@ -155,8 +155,8 @@ export const copy = {
     kicker: { es: 'Ganador · UNAB Venture Challenge 2026', en: 'Winner · UNAB Venture Challenge 2026' },
     title: { es: 'CDE Conecta', en: 'CDE Conecta' },
     lead: {
-      es: 'Un CRM 2.0 para el Centro de Desarrollo Empresarial de la UNAB. Reemplaza un Excel de 30 hojas y le da a cada emprendimiento un panel para seguir creciendo. Ahora estamos construyéndolo en serio, con el apoyo de la UNAB: muy pronto será un SaaS comercial para otras empresas.',
-      en: 'A CRM 2.0 for UNAB’s Business Development Center. It replaces a 30-sheet Excel workbook and gives each startup its own panel to keep growing. We are now building it for real, backed by UNAB: it will soon become a commercial SaaS for other companies.',
+      es: 'Nació en una hackatón de 25 horas: un CRM con agentes de IA para el Centro de Desarrollo Empresarial de la UNAB, que llevaba sus empresas en un Excel de 30 hojas. Ganamos, y ahora lo estamos construyendo con el apoyo de la UNAB para convertirlo en un SaaS para otras empresas.',
+      en: 'It started at a 25-hour hackathon: a CRM with AI agents for UNAB’s Business Development Center, which tracked its companies in a 30-sheet Excel workbook. We won, and with UNAB’s support we are now building it into a SaaS for other companies.',
     },
     cta: { es: 'Ver el producto', en: 'See the product' },
     privateCode: { es: 'Código privado', en: 'Private source' },
@@ -200,7 +200,7 @@ export const copy = {
     toolsTitle: { es: 'Qué manejo', en: 'What I work with' },
   },
   automation: {
-    kicker: { es: 'Automatización con n8n · Ciencia de Datos, UNAB', en: 'n8n automation · Data Science, UNAB' },
+    kicker: { es: 'Proyecto de clase · Ciencia de Datos, UNAB', en: 'Class project · Data Science, UNAB' },
     title: { es: 'Automatizaciones', en: 'Automations' },
     project: { es: 'Asistente UNAB 360', en: 'UNAB 360 Assistant' },
     lead: {

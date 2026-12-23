@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { ExternalLink } from 'lucide-react'
 import { useLang } from '../i18n/lang'
+import { Modules, Shot, type Module } from './CaseModules'
 import type { L } from '../i18n/lang'
 import home from '../assets/p-hidrolavados.webp'
 import guias from '../assets/hidro-guias.webp'
@@ -40,8 +41,6 @@ const videos: { src: string; poster: string; title: L; text: L }[] = [
     text: { es: 'Juan casi borra la huella de Coco. En sus dos primeros días pasó de 31 mil vistas en YouTube y 13 mil en Instagram.', en: 'Juan almost washes away Coco’s paw print. Within two days it passed 31K views on YouTube and 13K on Instagram.' },
   },
 ]
-
-interface Module { title: L; lead: L; points: L[]; shots: { src: string; alt: L }[]; tall?: boolean }
 
 const modules: Module[] = [
   {
@@ -154,15 +153,6 @@ const modules: Module[] = [
   },
 ]
 
-function Shot({ src, alt }: { src: string; alt: L }) {
-  const { t } = useLang()
-  return (
-    <a href={src} target="_blank" rel="noopener noreferrer" title={t({ es: 'Ver en grande', en: 'View full size' })} className="block cursor-zoom-in overflow-hidden rounded-lg border border-edge transition-colors hover:border-gold">
-      <img src={src} alt={t(alt)} loading="lazy" className="block w-full" />
-    </a>
-  )
-}
-
 export default function Hidrolavados() {
   const { t } = useLang()
   const reel = useRef<HTMLUListElement>(null)
@@ -229,22 +219,7 @@ export default function Hidrolavados() {
           en: 'This is what the workshop runs on every day. The screenshots show the real system with sample data, to protect customer information.',
         })}
       </p>
-      {modules.map((m) => (
-        <section key={m.title.es} className={`mt-12 border-t border-snow/30 pt-8 ${m.tall ? 'grid gap-8 lg:grid-cols-2' : ''}`}>
-          <div className={m.tall ? '' : 'grid gap-x-10 lg:grid-cols-2'}>
-            <div>
-              <h3 className="text-2xl font-semibold text-snow">{t(m.title)}</h3>
-              <p className="mt-2 text-lg text-ink">{t(m.lead)}</p>
-            </div>
-            <ul className={`list-disc space-y-2 pl-5 text-fog marker:text-gold ${m.tall ? 'mt-5' : 'mt-5 lg:mt-1'}`}>
-              {m.points.map((p) => <li key={p.es}>{t(p)}</li>)}
-            </ul>
-          </div>
-          <div className={`grid items-start gap-5 ${m.shots.length > 1 ? 'sm:grid-cols-2' : ''} ${m.tall ? '' : 'mt-6'}`}>
-            {m.shots.map((x) => <Shot key={x.src} {...x} />)}
-          </div>
-        </section>
-      ))}
+      <Modules items={modules} />
 
       <section className="mt-12 border-t border-snow/30 pt-8">
         <h3 className="text-2xl font-semibold text-snow">{t({ es: 'El sitio público', en: 'The public website' })}</h3>

@@ -16,6 +16,91 @@ import { useLang } from '../i18n/lang'
 import { ACCENT } from './accents'
 import { fadeUp, stagger, viewport } from './motion'
 import teamPhoto from '../assets/hackathon-premio.webp'
+import importacion from '../assets/cde-importado.webp'
+import ficha from '../assets/cde-ficha360.webp'
+import estudiante from '../assets/cde-estudiante.webp'
+import citas from '../assets/cde-citas.webp'
+import eventos from '../assets/cde-eventos.webp'
+import asistente from '../assets/cde-asistente.webp'
+import lumi from '../assets/cde-lumi.webp'
+import portal from '../assets/cde-portal.webp'
+import orgs from '../assets/cde-organizaciones.webp'
+import bitacora from '../assets/cde-bitacora.webp'
+import { Modules, type Module } from './CaseModules'
+
+const modules: Module[] = [
+  {
+    title: { es: 'Importar el Excel y ordenar los datos', en: 'Importing and cleaning the spreadsheet' },
+    lead: { es: 'La información de las empresas vivía en un libro de unas 30 hojas. Migra lo recibe tal como está y lo convierte en fichas.', en: 'Company information lived in a workbook of around 30 sheets. Migra takes it as it is and turns it into records.' },
+    points: [
+      { es: 'Unifica los formatos de NIT y documento, y une las empresas repetidas.', en: 'It unifies tax ID and document formats and merges duplicate companies.' },
+      { es: 'Lo incompleto entra marcado «por completar» en vez de perderse.', en: 'Incomplete rows come in marked “to complete” instead of being lost.' },
+      { es: 'Una importación se deshace completa con un clic. Si el archivo es conocido, no necesita modelo.', en: 'An import can be fully undone in one click. Known files need no model at all.' },
+    ],
+    shots: [
+      { src: importacion, alt: { es: 'Resultado de una importación', en: 'Import results' } },
+    ],
+  },
+  {
+    title: { es: 'La historia de cada empresa', en: 'Each company’s story' },
+    lead: { es: 'La ficha 360 reúne citas, eventos, proyectos con estudiantes, brechas y compromisos, para que un asesor llegue a la reunión con contexto.', en: 'The 360 profile brings together meetings, events, student projects, gaps and commitments, so advisors arrive with context.' },
+    points: [
+      { es: 'El plan de acción reparte tareas con fecha y muestra el avance.', en: 'The action plan sets dated tasks and shows progress.' },
+      { es: 'Los estudiantes consultores ven las brechas que les tocan, sin los datos de contacto de la empresa.', en: 'Student consultants see the gaps assigned to them, without the company’s contact details.' },
+    ],
+    shots: [
+      { src: ficha, alt: { es: 'Ficha 360 y plan de acción', en: '360 profile and action plan' } },
+      { src: estudiante, alt: { es: 'Vista del estudiante consultor', en: 'Student consultant view' } },
+    ],
+  },
+  {
+    title: { es: 'Citas y eventos', en: 'Meetings and events' },
+    lead: { es: 'La agenda y los eventos alimentan la ficha, sin volver a digitar nada.', en: 'Meetings and events feed the profile, with nothing typed twice.' },
+    points: [
+      { es: 'El empresario elige entre los horarios libres del asesor.', en: 'Founders choose from the advisor’s open slots.' },
+      { es: 'Cada inscrito recibe un código QR y la asistencia se registra en la entrada.', en: 'Each attendee gets a QR code, and attendance is logged at the door.' },
+    ],
+    shots: [
+      { src: citas, alt: { es: 'Agenda de citas', en: 'Meeting schedule' } },
+      { src: eventos, alt: { es: 'Eventos con código QR', en: 'Events with QR codes' } },
+    ],
+  },
+  {
+    title: { es: 'Indicadores y contenido', en: 'Metrics and content' },
+    lead: { es: 'Nova contesta preguntas con gráficas y Lumi prepara borradores para el blog.', en: 'Nova answers questions with charts and Lumi prepares blog drafts.' },
+    points: [
+      { es: 'El modelo escoge el indicador y el servidor lo calcula. El resultado se descarga en CSV.', en: 'The model picks the metric and the server calculates it. Results download as CSV.' },
+      { es: 'Ningún texto de Lumi se publica sin que alguien lo revise y lo apruebe.', en: 'Nothing Lumi writes goes live until someone reviews and approves it.' },
+    ],
+    shots: [
+      { src: asistente, alt: { es: 'Nova responde con una gráfica', en: 'Nova answers with a chart' } },
+      { src: lumi, alt: { es: 'Borradores de Lumi para el blog', en: 'Blog drafts by Lumi' } },
+    ],
+  },
+  {
+    title: { es: 'El portal del empresario', en: 'The founder portal' },
+    lead: { es: 'Completar la ficha, asistir y cumplir compromisos suma puntos. Así el emprendedor avanza y el centro mantiene sus datos al día.', en: 'Completing the profile, showing up and meeting commitments earns points. Founders move forward and the center keeps its data current.' },
+    points: [
+      { es: 'Hay cuatro niveles, de Semilla a Árbol, y cada uno desde Brote tiene certificado.', en: 'There are four levels, from Seed to Tree, with a certificate for each one from Sprout up.' },
+      { es: 'Los puntos salen de acciones comprobadas, como una cita atendida o una asistencia con QR.', en: 'Points come from verified actions, such as an attended meeting or a QR check-in.' },
+    ],
+    shots: [
+      { src: portal, alt: { es: 'Portal con niveles y retos', en: 'Portal with levels and challenges' } },
+    ],
+  },
+  {
+    title: { es: 'Varias organizaciones y control de datos', en: 'Several organizations and data control' },
+    lead: { es: 'Cada organización trabaja con sus propios datos y cada perfil ve solo lo que le corresponde.', en: 'Each organization works with its own data, and each role sees only what it should.' },
+    points: [
+      { es: 'La bitácora guarda quién hizo cada cambio y no se puede borrar.', en: 'The activity log records who made each change and cannot be deleted.' },
+      { es: 'Al modelo no le llegan datos de contacto.', en: 'Contact details are never sent to the model.' },
+    ],
+    shots: [
+      { src: orgs, alt: { es: 'Organizaciones con datos separados', en: 'Organizations with separate data' } },
+      { src: bitacora, alt: { es: 'Bitácora y autorización de datos', en: 'Activity log and data consent' } },
+    ],
+  },
+]
 
 const AGENT_ICONS: Record<string, LucideIcon> = {
   upload: Upload,
@@ -185,6 +270,24 @@ export default function Conecta() {
           </motion.ul>
         </motion.header>
 
+        <div className="mt-16 grid gap-x-10 gap-y-4 lg:grid-cols-2">
+          <h3 className="text-4xl font-bold text-snow">{t({ es: 'De CRM a CRM agéntico', en: 'From CRM to agentic CRM' })}</h3>
+          <div className="space-y-4 text-lg leading-relaxed text-fog">
+            <p>
+              {t({
+                es: 'Un CRM guarda clientes, citas y oportunidades, pero alguien tiene que llenarlo y consultarlo. En un CRM agéntico, también llamado ARM (Agentic Relationship Management), los agentes hacen parte de ese trabajo.',
+                en: 'A CRM stores customers, meetings and opportunities, but someone has to fill it in and look things up. In an agentic CRM, also called ARM (Agentic Relationship Management), agents take on part of that work.',
+              })}
+            </p>
+            <p>
+              {t({
+                es: 'En CDE Conecta, un enrutador reparte cada petición entre cuatro especialistas: importar datos, buscar empresas, calcular indicadores y redactar. Cande, la quinta, orienta a los visitantes del sitio público. El código valida lo que decide el modelo, y las personas aprueban lo que se publica.',
+                en: 'In CDE Conecta, a router hands each request to one of four specialists: importing data, finding companies, calculating metrics and writing. Cande, the fifth agent, guides visitors on the public site. Code validates what the model decides, and people approve what gets published.',
+              })}
+            </p>
+          </div>
+        </div>
+
         <div className="mt-16">
           <h3 className="text-2xl font-bold text-snow">{t(copy.conecta.routerTitle)}</h3>
           <p className="mt-1 max-w-2xl text-fog">{t(copy.conecta.routerLead)}</p>
@@ -197,16 +300,9 @@ export default function Conecta() {
         </div>
 
         <div className="mt-16">
-          <h3 className="text-2xl font-bold text-snow">{t(copy.conecta.galleryTitle)}</h3>
-          <p className="mt-1 text-sm text-fog">{t(copy.conecta.syntheticNote)}</p>
-          <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {conecta.gallery.map((g, i) => (
-              <li key={g.src} className={`overflow-hidden rounded-lg border border-edge bg-panel ${i === 0 ? 'sm:col-span-2' : ''}`}>
-                <img src={g.src} alt={t(g.caption)} loading="lazy" className="block aspect-video w-full object-cover object-top" />
-                <p className="px-3 py-2.5 text-sm text-fog">{t(g.caption)}</p>
-              </li>
-            ))}
-          </ul>
+          <h3 className="text-4xl font-bold text-snow">{t({ es: 'El producto por dentro', en: 'Inside the product' })}</h3>
+          <p className="mt-2 text-fog">{t(copy.conecta.syntheticNote)}</p>
+          <Modules items={modules} />
         </div>
 
         <div className="mt-16">
