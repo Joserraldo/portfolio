@@ -1,5 +1,6 @@
 import Highlights from './components/Highlights'
-import { Inmas, Hidro } from './components/Operations'
+import { Inmas } from './components/Operations'
+import Hidrolavados from './components/Hidrolavados'
 import Credentials from './components/Credentials'
 import { MotionConfig } from 'framer-motion'
 import Automation from './components/Automation'
@@ -23,7 +24,7 @@ import Work, { Solar } from './components/Work'
 import { useLang } from './i18n/lang'
 
 const details: Record<string, React.ComponentType> = {
-  inmas: Inmas, hidrolavados: Hidro, agents: Conecta, automation: Automation, transit: Bucaratransit, flagship: Flagship, solar: Solar,
+  inmas: Inmas, hidrolavados: Hidrolavados, agents: Conecta, automation: Automation, transit: Bucaratransit, flagship: Flagship, solar: Solar,
 }
 
 export default function App() {

@@ -10,7 +10,6 @@ import gMzRacha from '../assets/g-mazon-racha.webp'
 import gMzMed from '../assets/g-mazon-medallas.webp'
 import gMail1 from '../assets/g-inmas-correo-pqrs.webp'
 import gMail2 from '../assets/g-inmas-correo-bienvenida.webp'
-import gHWeb from '../assets/g-hidro-web.webp'
 import gInEd from '../assets/inmas-editor.png'
 import gInFi from '../assets/inmas-ficha.png'
 import gInMo from '../assets/inmas-movil.png'
@@ -41,7 +40,12 @@ import cardandkloz from '../assets/card-andkloz.webp'
 import cardinmaslive from '../assets/inmas-editor.png'
 import type { L } from '../i18n/lang'
 
-import hidroShot from '../assets/hidro-taller.png'
+import hidroShot from '../assets/p-hidrolavados.webp'
+import hidroCorazones from '../assets/hidro-corazones.webp'
+import hidroTurbo from '../assets/hidro-turbo.webp'
+import hidroHuella from '../assets/hidro-huella.webp'
+import hidroSeg from '../assets/hidro-seguimiento.webp'
+import hidroAlq from '../assets/hidro-alquileres.webp'
 import kskinShot from '../assets/p-kskin.webp'
 import bordadosShot from '../assets/p-bordados.webp'
 import factoryShot from '../assets/p-factory.webp'
@@ -442,6 +446,8 @@ export interface Project {
   isPrivate?: boolean
   gallery?: {src:string; label:L}[]
   shot?: string
+  /** portadas de video: la tarjeta sale al doble de tamaño */
+  posters?: string[]
   illustration?: boolean
   fit?: boolean
   video?: string
@@ -475,14 +481,15 @@ export const projects: Project[] = [
     url: 'https://hidrolavados.com',
     isPrivate: true,
     shot: hidroShot,
-    gallery: [{src:gHWeb,label:{es:'Sitio público',en:'Website'}},{src:gHTa,label:{es:'Recepción en el taller',en:'Workshop intake'}},{src:gHSt,label:{es:'Inventario de repuestos',en:'Parts inventory'}},{src:gHOr,label:{es:'Salida de repuesto a una orden',en:'Part allocated to an order'}},{src:gHTe,label:{es:'Interfaz de técnicos',en:'Technician view'}}],
+    posters: [hidroCorazones, hidroTurbo, hidroHuella],
+    gallery: [{src:hidroShot,label:{es:'Sitio público',en:'Website'}},{src:hidroSeg,label:{es:'Rastreo de la orden',en:'Order tracking'}},{src:hidroAlq,label:{es:'Alquileres',en:'Rentals'}},{src:gHTa,label:{es:'Recepción en el taller',en:'Workshop intake'}},{src:gHSt,label:{es:'Inventario de repuestos',en:'Parts inventory'}},{src:gHOr,label:{es:'Salida de repuesto a una orden',en:'Part allocated to an order'}},{src:gHTe,label:{es:'Interfaz de técnicos',en:'Technician view'}}],
     tech: 'Next.js · Supabase · Cloudflare Workers · Android',
     icon: 'wrench',
     accent: 'gold',
-    kind: { es: 'Sitio y panel', en: 'Site & panel' },
+    kind: { es: 'Negocio familiar', en: 'Family business' },
     blurb: {
-      es: 'El negocio de mi familia: convertí los procesos del taller en software, con órdenes de reparación, inventario por unidad y fotos desde el celular del técnico.',
-      en: 'My family’s business: I turned workshop processes into software, with repair orders, unit-level parts inventory and photos from the technician’s phone.',
+      es: 'El taller de hidrolavadoras de mi papá, Kärcher Gold Partner. Hice el sitio, el panel con órdenes, repuestos y alquileres, la app Android de los técnicos y los videos con IA para sus redes. Ya aparece en Google y hay gente que llega al local porque lo conoce de internet.',
+      en: 'My dad’s pressure-washer workshop, a Kärcher Gold Partner. I built the website, the panel for orders, parts and rentals, the technicians’ Android app and the AI videos for its social media. It now shows up on Google, and people walk in because they know it from the internet.',
     },
   },
   {

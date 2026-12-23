@@ -1,5 +1,5 @@
 import plan from '../assets/solar-plan.png'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { useLang } from '../i18n/lang'
 import { cases } from '../data/cases'
 import mars from '../assets/solar-juego.png'
@@ -15,10 +15,11 @@ export default function Work(){
           <div className={'relative aspect-video w-full overflow-hidden'+(i===0?' lg:aspect-auto lg:min-h-64 lg:flex-1':'')}>
             <img src={src} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"/>
           </div>
-          <div className="p-4">
+          <div className="flex flex-1 flex-col p-4">
             <p className="font-mono text-[11px] uppercase tracking-wider text-mint">{es?esTag:enTag}</p>
-            <h3 className="mt-1 flex items-center justify-between gap-2 text-xl font-semibold text-snow group-hover:text-gold">{name}<ArrowUpRight size={18} className="shrink-0" aria-hidden/></h3>
-            <p className="mt-1 text-sm text-fog">{es?esLine:enLine}</p>
+            <h3 className="mt-1 flex items-center justify-between gap-2 text-xl font-semibold text-snow group-hover:text-gold">{name}</h3>
+            <p className="mt-1 mb-4 text-sm text-fog">{es?esLine:enLine}</p>
+            <span className="mt-auto flex items-center justify-center gap-2 rounded-lg bg-gold px-4 py-2.5 font-semibold text-panel transition group-hover:bg-gold-soft">{es?'Ver el caso':'See the case'} <ArrowRight size={17} aria-hidden/></span>
           </div>
         </a>)}
     </div>

@@ -1,5 +1,5 @@
 import editor from '../assets/inmas-editor.png'
-import stock from '../assets/hidro-stock.png'
+import hidro from '../assets/p-hidrolavados.webp'
 import crm from '../assets/cde-inicio-admin.webp'
 import calendar from '../assets/calaut-agenda-v2.webp'
 import map from '../assets/bt-panel-admin-mapa.webp'
@@ -11,7 +11,7 @@ export const cases = [
   ['Calaut.pro','flagship',calendar,'Reservas y agenda para negocios','Online booking for service businesses','Mi SaaS','My SaaS'],
   ['CDE Conecta','agents',crm,'De 30 hojas de Excel a un CRM','From a 30-sheet workbook to a CRM','1.º UNAB Venture Challenge','1st UNAB Venture Challenge'],
   ['BUCARATRANSIT','transit',map,'Rutas en vivo y pagos con QR','Live routes and QR fares','Movilidad · equipo de 3','Mobility · team of 3'],
-  ['Hidrolavados Solution','hidrolavados',stock,'Procesos del negocio familiar, hechos software','Family business processes turned into software','Negocio familiar','Family business'],
+  ['Hidrolavados Solution','hidrolavados',hidro,'Web, sistema, app y videos para el taller de mi papá','Website, system, app and videos for my dad’s workshop','Negocio familiar','Family business'],
   ['INMAS de Colombia','inmas',editor,'Del editor a la cotización','From product editor to quote','Cliente','Client work'],
   ['UNAB 360','automation',chat,'Consultas académicas y reservas por chat','Grades and room bookings in chat','Agentes · n8n','Agents · n8n'],
   ['Solar Shield','solar',mars,'Una misión en Marte con datos de la NASA','A Mars mission built on NASA data','NASA Space Apps','NASA Space Apps'],

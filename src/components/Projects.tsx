@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import {
+  ArrowRight,
   Bot,
   Brain,
   Briefcase,
@@ -168,10 +169,22 @@ function Card({ p }: { p: Project }) {
         </p>
         <h3 className="mt-1.5 text-lg font-semibold text-snow">{target ? <a className="hover:text-gold" href={target} target={detail?"_self":"_blank"} rel="noopener noreferrer">{p.name}</a> : p.name}</h3>
         <p className="mt-1.5 flex-1 text-sm leading-relaxed text-fog">{t(p.blurb)}</p>
+        {p.posters && (
+          <a href={detail} aria-label={t({ es: 'Ver los videos', en: 'Watch the videos' })} className="mt-4 grid grid-cols-3 gap-3">
+            {p.posters.map((src) => (
+              <span key={src} className="relative block overflow-hidden rounded border border-edge">
+                <img src={src} alt="" loading="lazy" className="aspect-[4/5] w-full object-cover" />
+                <span className="absolute inset-0 flex items-center justify-center">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gold text-panel"><Play size={18} aria-hidden /></span>
+                </span>
+              </span>
+            ))}
+          </a>
+        )}
         <p className="mt-3 font-mono text-[11px] text-ink-faint">{p.tech}</p>
         <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-edge pt-3 text-sm">
+          {detail && <a className={'inline-flex w-full items-center justify-center gap-2 rounded-lg bg-gold px-5 py-2.5 font-semibold text-panel transition hover:bg-gold-soft'+(p.posters?' text-base sm:w-auto':'')} href={detail}>{t({es:'Ver el caso completo',en:'See the full case study'})} <ArrowRight size={17} aria-hidden /></a>}
           {total>1 && <button className="cursor-pointer font-semibold text-gold hover:underline" onClick={()=>open(shown)}>{total} {t({es:'capturas',en:'screenshots'})}</button>}
-          {detail && <a className="font-semibold text-gold hover:underline" href={detail}>{t({es:"Ver caso",en:"Case study"})} →</a>}
           {p.url && (
             <a href={p.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 font-semibold text-gold hover:text-gold-soft">
               <ExternalLink size={14} aria-hidden /> {t(copy.projects.visit)}
@@ -254,7 +267,7 @@ export default function Projects() {
 
         <div key={cat} role="tabpanel" className="rise mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {list.map((p, i) => (
-            <div key={p.name} className={all || i < 3 ? '' : i < 6 ? 'max-sm:hidden' : 'hidden'}>
+            <div key={p.name} className={(p.posters ? 'sm:col-span-2 lg:row-span-2 ' : '') + (all || i < 3 ? '' : i < 6 ? 'max-sm:hidden' : 'hidden')}>
               <Card p={p} />
             </div>
           ))}
